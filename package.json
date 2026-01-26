@@ -1,0 +1,39 @@
+{
+  "name": "womens-clothing-ecommerce",
+  "version": "1.0.0",
+  "description": "Women's Clothing E-Commerce Website",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "node db/prisma/seed.js",
+    "db:studio": "prisma studio",
+    "postinstall": "prisma generate",
+    "setup": "prisma generate && prisma migrate dev && node db/prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.19.0",
+    "bcryptjs": "^2.4.3",
+    "bootstrap": "^5.3.3",
+    "jose": "^6.1.2",
+    "jsonwebtoken": "^9.0.2",
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "dotenv": "^17.2.3",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.0",
+    "prisma": "^5.19.0"
+  },
+  "prisma": {
+    "schema": "db/prisma/schema.prisma",
+    "seed": "node db/prisma/seed.js"
+  }
+}

@@ -1,0 +1,44 @@
+# Women's Clothing E-Commerce Website Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2025-01-27
+
+## Active Technologies
+
+- JavaScript (ES6+) + Next.js 14 + React 18 + Prisma ORM + PostgreSQL (001-womens-clothing-shop)
+
+## Project Structure
+
+```text
+app/
+├── (auth)/
+├── (shop)/
+├── admin/
+└── api/
+components/
+lib/
+db/
+├── prisma/
+│   ├── schema.prisma
+│   └── seed.js
+middleware.js
+public/
+├── uploads/
+└── images/
+styles/
+utils/
+```
+
+## Commands
+
+npm test; npm run lint
+
+## Code Style
+
+JavaScript (ES6+): Follow standard conventions
+
+## Recent Changes
+
+- 001-womens-clothing-shop: Added JavaScript (ES6+) + Next.js 14 + React 18 + Prisma ORM + PostgreSQL
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->
