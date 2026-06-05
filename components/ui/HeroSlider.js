@@ -3,55 +3,71 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 
+import './hero-split.css'
+
+/** Keeps faces in frame when hero uses object-fit: cover (models sit on the right). */
 const slides = [
   {
     id: 1,
-    title: 'Pakistani Summer Collection',
-    subtitle: 'Latest Trends 2024',
-    description: 'Discover elegant summer dresses and traditional wear',
-    image: 'https://images.unsplash.com/photo-1594633313593-bab3825d0caf?w=1920&h=1080&fit=crop&q=80',
-    buttonText: 'Shop Now',
-    buttonLink: '/products',
+    kicker: 'Festive edit',
+    title: 'Elegance in Every Thread',
+    description:
+      'Experience the fusion of tradition and modern craft with our Festive Unstitched Collection.',
+    image: '/images/hero-carousel-1.png',
+    buttonText: 'Shop Collection',
+    buttonAction: 'link',
+    buttonLink: '/products?category=festive',
   },
   {
     id: 2,
-    title: 'Traditional Pakistani Wear',
-    subtitle: 'Elegant & Stylish',
-    description: 'Premium quality shalwar kameez and designer dresses',
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1920&h=1080&fit=crop&q=80',
-    buttonText: 'Explore',
-    buttonLink: '/products',
+    kicker: 'Virtual fitting room',
+    title: 'Try Before You Buy',
+    description:
+      'Not sure about the fit? Use our AI-powered Virtual Try-On to see how it looks on you instantly.',
+    image: '/images/hero-carousel-2.png',
+    buttonText: 'Try It Now',
+    buttonAction: 'tryOn',
   },
   {
     id: 3,
-    title: 'Designer Collection',
-    subtitle: 'Premium Fashion',
-    description: 'Exclusive designer wear for special occasions',
-    image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=1920&h=1080&fit=crop&q=80',
-    buttonText: 'View Collection',
-    buttonLink: '/products',
+    kicker: 'AI concierge',
+    title: 'Your Personal Stylist',
+    description:
+      'Let our AI Agent find the perfect dress for you based on your favorite color, size, and price.',
+    image: '/images/hero-carousel-3.png',
+    buttonText: 'Chat with AI',
+    buttonAction: 'agent',
   },
 ]
 
 export default function HeroSlider() {
+  const router = useRouter()
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
 
+  const slide = slides[currentSlide]
+
+  useEffect(() => {
+    slides.forEach((s) => {
+      const img = new window.Image()
+      img.src = s.image
+    })
+  }, [])
+
   useEffect(() => {
     if (!isAutoPlaying) return
-
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length)
-    }, 5000) // Change slide every 5 seconds
-
+    }, 5000)
     return () => clearInterval(interval)
   }, [isAutoPlaying])
 
   const goToSlide = (index) => {
     setCurrentSlide(index)
     setIsAutoPlaying(false)
-    setTimeout(() => setIsAutoPlaying(true), 10000) // Resume auto-play after 10 seconds
+    setTimeout(() => setIsAutoPlaying(true), 10000)
   }
 
   const nextSlide = () => {
@@ -66,110 +82,94 @@ export default function HeroSlider() {
     setTimeout(() => setIsAutoPlaying(true), 10000)
   }
 
+  const handlePrimaryCta = (s) => {
+    if (s.buttonAction === 'tryOn') {
+      try {
+        sessionStorage.setItem('mehraa:focusTryOn', '1')
+      } catch (_) {
+        /* ignore */
+      }
+      router.push('/products')
+      return
+    }
+    if (s.buttonAction === 'agent') {
+      window.dispatchEvent(new CustomEvent('mehraa:open-agent-chat'))
+    }
+  }
+
   return (
     <div className="hero-slider position-relative" style={{ overflow: 'hidden' }}>
-      {slides.map((slide, index) => (
-        <div
-          key={slide.id}
-          className={`hero-slide position-absolute w-100 h-100 ${index === currentSlide ? 'active' : ''}`}
-          style={{
-            opacity: index === currentSlide ? 1 : 0,
-            transition: 'opacity 1s ease-in-out',
-            zIndex: index === currentSlide ? 2 : 1,
-          }}
-        >
-          <div className="position-relative w-100 h-100">
+      <div
+        key={slide.id}
+        className="hero-full-slide hero-full-slide-active"
+        style={{
+          opacity: 1,
+          zIndex: 2,
+        }}
+      >
+        <div className="hero-full-inner">
+          <div className="hero-full-bg" aria-hidden data-slide={slide.id}>
             <Image
               src={slide.image}
               alt={slide.title}
               fill
-              className="object-cover"
-              priority={index === 0}
+              className="hero-full-bgImg"
+              priority
               sizes="100vw"
-              style={{ filter: 'brightness(0.6)' }}
             />
-            <div className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.75), rgba(0,0,0,0.4), transparent)' }}>
-              <div className="container">
-                <div className="row">
-                  <div className="col-lg-7 col-md-8">
-                    <div className="hero-slide-content text-white" style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.8)' }}>
-                      <p className="text-uppercase mb-3 fw-bold" style={{ fontSize: '1rem', letterSpacing: '3px', color: '#ff8fb3', textShadow: '1px 1px 4px rgba(0,0,0,0.9)' }}>
-                        {slide.subtitle}
-                      </p>
-                      <h1 className="display-3 mb-4 fw-bold" style={{ fontWeight: 800, lineHeight: 1.2, textShadow: '3px 3px 10px rgba(0,0,0,0.9)', fontSize: 'clamp(2rem, 5vw, 4rem)' }}>
-                        {slide.title}
-                      </h1>
-                      <p className="lead mb-4 fw-normal" style={{ fontSize: 'clamp(1rem, 2vw, 1.5rem)', textShadow: '2px 2px 6px rgba(0,0,0,0.8)', maxWidth: '600px' }}>
-                        {slide.description}
-                      </p>
-                      <Link href={slide.buttonLink} className="btn btn-primary btn-lg fw-bold" style={{ padding: '1rem 3rem', fontSize: '1.125rem', boxShadow: '0 4px 15px rgba(255, 107, 157, 0.4)', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                        {slide.buttonText}
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          </div>
+          <div className="hero-full-scrim" aria-hidden />
+
+          <div className="hero-full-panel">
+            <div className="hero-full-copy">
+              {slide.kicker ? <p className="hero-full-kicker">{slide.kicker}</p> : null}
+              <h1>{slide.title}</h1>
+              <p className="hero-full-desc">{slide.description}</p>
+              {slide.buttonAction === 'link' && slide.buttonLink ? (
+                <Link href={slide.buttonLink} className="btn btn-lg fw-semibold hero-full-cta">
+                  {slide.buttonText}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-lg fw-semibold hero-full-cta"
+                  onClick={() => handlePrimaryCta(slide)}
+                >
+                  {slide.buttonText}
+                </button>
+              )}
             </div>
           </div>
         </div>
-      ))}
+      </div>
 
-      {/* Navigation Arrows */}
       <button
-        className="hero-slider-btn hero-slider-prev position-absolute top-50 start-0 translate-middle-y"
+        type="button"
+        className="hero-slider-btn hero-slider-prev"
         onClick={prevSlide}
-        style={{
-          zIndex: 10,
-          background: 'rgba(255, 255, 255, 0.2)',
-          border: 'none',
-          color: 'white',
-          width: '50px',
-          height: '50px',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginLeft: '1rem',
-          transition: 'all 0.3s ease',
-          backdropFilter: 'blur(10px)',
-          cursor: 'pointer',
-        }}
+        aria-label="Previous slide"
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M15 18l-6-6 6-6" />
         </svg>
       </button>
       <button
-        className="hero-slider-btn hero-slider-next position-absolute top-50 end-0 translate-middle-y"
+        type="button"
+        className="hero-slider-btn hero-slider-next"
         onClick={nextSlide}
-        style={{
-          zIndex: 10,
-          background: 'rgba(255, 255, 255, 0.2)',
-          border: 'none',
-          color: 'white',
-          width: '50px',
-          height: '50px',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginRight: '1rem',
-          transition: 'all 0.3s ease',
-          backdropFilter: 'blur(10px)',
-          cursor: 'pointer',
-        }}
+        aria-label="Next slide"
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M9 18l6-6-6-6" />
         </svg>
       </button>
 
-      {/* Dots Indicator */}
       <div className="position-absolute bottom-0 start-50 translate-middle-x mb-4" style={{ zIndex: 10 }}>
         <div className="d-flex gap-2">
           {slides.map((_, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => goToSlide(index)}
               className="hero-slider-dot"
               style={{
@@ -177,7 +177,7 @@ export default function HeroSlider() {
                 height: '12px',
                 borderRadius: '6px',
                 border: 'none',
-                background: index === currentSlide ? 'white' : 'rgba(255, 255, 255, 0.5)',
+                background: index === currentSlide ? '#fff' : 'rgba(255, 255, 255, 0.5)',
                 transition: 'all 0.3s ease',
                 cursor: 'pointer',
               }}
@@ -189,4 +189,3 @@ export default function HeroSlider() {
     </div>
   )
 }
-

@@ -27,10 +27,14 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@types/node": "^25.6.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
     "dotenv": "^17.2.3",
     "eslint": "^8.57.0",
     "eslint-config-next": "^14.2.0",
-    "prisma": "^5.19.0"
+    "prisma": "^5.19.0",
+    "typescript": "^6.0.3"
   },
   "prisma": {
     "schema": "db/prisma/schema.prisma",

@@ -215,3 +215,14 @@ model AgentSession {
   @@index([userId, expiresAt])
 }
 
+// Short-lived user photo for LightX virtual try-on (public GET by id until expiry).
+model TryOnTempImage {
+  id          String   @id @default(uuid())
+  imageBytes  Bytes
+  contentType String   @db.VarChar(128)
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([expiresAt])
+}
+

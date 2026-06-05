@@ -112,10 +112,10 @@ export default function OrderHistoryClient() {
         <div className="orders-filter-buttons">
           <button
             type="button"
-            className={`order-filter-btn ${statusFilter === '' ? 'active' : ''}`}
+            className={`order-filter-btn order-filter-btn--all ${statusFilter === '' ? 'active' : ''}`}
             onClick={() => handleStatusFilter('')}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="8" y1="6" x2="21" y2="6"></line>
               <line x1="8" y1="12" x2="21" y2="12"></line>
               <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -124,14 +124,14 @@ export default function OrderHistoryClient() {
               <line x1="3" y1="18" x2="3.01" y2="18"></line>
             </svg>
             <span>All Orders</span>
-            {statusFilter === '' && <span className="filter-badge">{pagination.total}</span>}
+            <span className="filter-badge">{pagination.total}</span>
           </button>
           <button
             type="button"
-            className={`order-filter-btn ${statusFilter === 'PENDING' ? 'active' : ''}`}
+            className={`order-filter-btn order-filter-btn--pending ${statusFilter === 'PENDING' ? 'active' : ''}`}
             onClick={() => handleStatusFilter('PENDING')}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
@@ -139,10 +139,10 @@ export default function OrderHistoryClient() {
           </button>
           <button
             type="button"
-            className={`order-filter-btn ${statusFilter === 'CONFIRMED' ? 'active' : ''}`}
+            className={`order-filter-btn order-filter-btn--confirmed ${statusFilter === 'CONFIRMED' ? 'active' : ''}`}
             onClick={() => handleStatusFilter('CONFIRMED')}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
               <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
@@ -150,10 +150,10 @@ export default function OrderHistoryClient() {
           </button>
           <button
             type="button"
-            className={`order-filter-btn ${statusFilter === 'DELIVERED' ? 'active' : ''}`}
+            className={`order-filter-btn order-filter-btn--delivered ${statusFilter === 'DELIVERED' ? 'active' : ''}`}
             onClick={() => handleStatusFilter('DELIVERED')}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M20 6L9 17l-5-5"></path>
             </svg>
             <span>Delivered</span>

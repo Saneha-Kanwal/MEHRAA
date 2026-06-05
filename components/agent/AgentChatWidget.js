@@ -26,7 +26,7 @@
 'use client'
 
 // Import React useState hook for managing component state
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 // Import AgentChatWindow component (the actual chat interface)
 import AgentChatWindow from './AgentChatWindow'
@@ -57,6 +57,12 @@ export default function AgentChatWidget() {
    */
   const [isOpen, setIsOpen] = useState(false)
 
+  useEffect(() => {
+    const onOpen = () => setIsOpen(true)
+    window.addEventListener('mehraa:open-agent-chat', onOpen)
+    return () => window.removeEventListener('mehraa:open-agent-chat', onOpen)
+  }, [])
+
   /**
    * ========================================================================
    * JSX RENDER
@@ -82,7 +88,7 @@ export default function AgentChatWidget() {
             borderRadius: '50%', // Makes it circular
             
             // Styling: Pink gradient background matching website theme
-            background: 'linear-gradient(135deg, var(--primary-color, #ff6b9d) 0%, var(--primary-dark, #e55a8a) 100%)',
+            background: 'linear-gradient(135deg, var(--primary-color, #6D1818) 0%, var(--primary-dark, #561212) 100%)',
             color: 'white', // White icon color
             border: 'none', // No border
             
@@ -116,7 +122,7 @@ export default function AgentChatWidget() {
            * This provides visual feedback that the button is interactive
            */
           onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'linear-gradient(135deg, var(--primary-light, #ff8fb3) 0%, var(--primary-color, #ff6b9d) 100%)'
+            e.currentTarget.style.background = 'linear-gradient(135deg, var(--primary-light, #8f2c2c) 0%, var(--primary-color, #6D1818) 100%)'
             e.currentTarget.style.transform = 'scale(1.15) translateY(-5px)' // Scale up and lift
             e.currentTarget.style.boxShadow = '0 12px 32px rgba(255, 107, 157, 0.6)' // Stronger shadow
           }}
@@ -131,7 +137,7 @@ export default function AgentChatWidget() {
            * This smoothly transitions back to the default state
            */
           onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'linear-gradient(135deg, var(--primary-color, #ff6b9d) 0%, var(--primary-dark, #e55a8a) 100%)'
+            e.currentTarget.style.background = 'linear-gradient(135deg, var(--primary-color, #6D1818) 0%, var(--primary-dark, #561212) 100%)'
             e.currentTarget.style.transform = 'scale(1) translateY(0)' // Original size and position
             e.currentTarget.style.boxShadow = '0 8px 24px rgba(255, 107, 157, 0.4)' // Original shadow
           }}

@@ -9,7 +9,7 @@ export default function AgentChatWindow({ onClose }) {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: 'Hi! Welcome to Elegance Boutique Customer Support. How may we assist you today?',
+      text: 'Hi! Welcome to Mehraa Customer Support. How may we assist you today?',
       timestamp: new Date().toISOString()
     }
   ])
@@ -126,7 +126,7 @@ export default function AgentChatWindow({ onClose }) {
         position: 'fixed',
         bottom: '20px',
         right: '20px',
-        width: '380px',
+        width: '390px',
         maxWidth: 'calc(100vw - 40px)',
         height: '600px',
         maxHeight: 'calc(100vh - 40px)',
@@ -146,7 +146,7 @@ export default function AgentChatWindow({ onClose }) {
         className="elegance-chat-header"
         style={{
           padding: '16px 20px',
-          background: 'linear-gradient(135deg, var(--primary-color, #ff6b9d) 0%, var(--primary-dark, #e55a8a) 100%)',
+          background: 'linear-gradient(135deg, var(--primary-color, #6D1818) 0%, var(--primary-dark, #561212) 100%)',
           color: 'white',
           display: 'flex',
           justifyContent: 'space-between',
@@ -279,7 +279,7 @@ export default function AgentChatWindow({ onClose }) {
               justifyContent: 'center',
               flexShrink: 0
             }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color, #ff6b9d)" strokeWidth="2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color, #6D1818)" strokeWidth="2">
                 <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
               </svg>
             </div>
@@ -288,7 +288,7 @@ export default function AgentChatWindow({ onClose }) {
                 width: '8px',
                 height: '8px',
                 borderRadius: '50%',
-                backgroundColor: 'var(--primary-color, #ff6b9d)',
+                backgroundColor: 'var(--primary-color, #6D1818)',
                 animation: 'typing 1.4s infinite',
                 animationDelay: '0s',
                 boxShadow: '0 0 8px rgba(255, 107, 157, 0.4)'
@@ -297,7 +297,7 @@ export default function AgentChatWindow({ onClose }) {
                 width: '8px',
                 height: '8px',
                 borderRadius: '50%',
-                backgroundColor: 'var(--primary-color, #ff6b9d)',
+                backgroundColor: 'var(--primary-color, #6D1818)',
                 animation: 'typing 1.4s infinite',
                 animationDelay: '0.2s',
                 boxShadow: '0 0 8px rgba(255, 107, 157, 0.4)'
@@ -306,7 +306,7 @@ export default function AgentChatWindow({ onClose }) {
                 width: '8px',
                 height: '8px',
                 borderRadius: '50%',
-                backgroundColor: 'var(--primary-color, #ff6b9d)',
+                backgroundColor: 'var(--primary-color, #6D1818)',
                 animation: 'typing 1.4s infinite',
                 animationDelay: '0.4s',
                 boxShadow: '0 0 8px rgba(255, 107, 157, 0.4)'
@@ -349,8 +349,8 @@ export default function AgentChatWindow({ onClose }) {
                     animation: `fadeInScale 0.3s ease-out ${idx * 0.1}s both`
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--primary-color, #ff6b9d)'
-                    e.currentTarget.style.backgroundColor = 'var(--primary-color, #ff6b9d)'
+                    e.currentTarget.style.borderColor = 'var(--primary-color, #6D1818)'
+                    e.currentTarget.style.backgroundColor = 'var(--primary-color, #6D1818)'
                     e.currentTarget.style.color = 'white'
                     e.currentTarget.style.transform = 'translateY(-2px)'
                   }}
@@ -387,8 +387,8 @@ export default function AgentChatWindow({ onClose }) {
                     animation: `fadeInScale 0.3s ease-out ${idx * 0.1}s both`
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--primary-color, #ff6b9d)'
-                    e.currentTarget.style.backgroundColor = 'var(--primary-color, #ff6b9d)'
+                    e.currentTarget.style.borderColor = 'var(--primary-color, #6D1818)'
+                    e.currentTarget.style.backgroundColor = 'var(--primary-color, #6D1818)'
                     e.currentTarget.style.color = 'white'
                     e.currentTarget.style.transform = 'translateY(-2px)'
                   }}
@@ -419,7 +419,7 @@ export default function AgentChatWindow({ onClose }) {
         color: 'var(--text-secondary, #9ca3af)',
         textAlign: 'center'
       }}>
-        Powered by Elegance Boutique
+        Powered by MEHRAA
       </div>
     </div>
   )

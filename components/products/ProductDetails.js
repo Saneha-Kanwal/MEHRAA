@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import ProductImageGallery from './ProductImageGallery'
 import { formatCurrency } from '../../lib/utils'
+import TryOnButton from '../try-on/TryOnButton'
 
 export default function ProductDetails({ product }) {
   const router = useRouter()
@@ -348,7 +349,9 @@ export default function ProductDetails({ product }) {
 
           {/* Add to Cart Button */}
           <div className="product-detail-actions">
-            <button
+            <div className="product-detail-cta-row">
+              <TryOnButton product={product} variant="inline" />
+              <button
               className="product-add-to-cart-btn"
               onClick={handleAddToCart}
               disabled={!selectedVariation || selectedVariation.stockQuantity === 0 || loading}
@@ -379,6 +382,7 @@ export default function ProductDetails({ product }) {
                 </>
               )}
             </button>
+            </div>
 
             {showSuccess && (
               <div className="product-action-buttons">

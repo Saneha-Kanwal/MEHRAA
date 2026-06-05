@@ -1,0 +1,229 @@
+/* Full-bleed hero: photography fills the slider; copy overlays the left safe zone */
+
+.hero-full-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-full-slide-active {
+  animation: hero-full-enter 0.42s ease-out;
+}
+
+@keyframes hero-full-enter {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-full-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-full-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Anchor toward top + model side so `cover` crops lower body before heads.
+   New hero photos: models grouped on the right, faces in the upper third, large
+   deep-maroon left area perfect for copy. Vertical anchor sits around the eye
+   line (~30%) so heads stay safely inside the frame on any viewport height. */
+.hero-full-bgImg {
+  object-fit: cover;
+}
+
+.hero-full-bg[data-slide='1'] .hero-full-bgImg {
+  object-position: 75% 28%;
+}
+
+.hero-full-bg[data-slide='2'] .hero-full-bgImg {
+  object-position: 72% 26%;
+}
+
+.hero-full-bg[data-slide='3'] .hero-full-bgImg {
+  object-position: 78% 22%;
+}
+
+@media (max-width: 991.98px) {
+  .hero-full-bg[data-slide='1'] .hero-full-bgImg { object-position: 80% 24%; }
+  .hero-full-bg[data-slide='2'] .hero-full-bgImg { object-position: 78% 22%; }
+  .hero-full-bg[data-slide='3'] .hero-full-bgImg { object-position: 82% 20%; }
+}
+
+@media (max-width: 575.98px) {
+  .hero-full-bg[data-slide='1'] .hero-full-bgImg { object-position: 84% 20%; }
+  .hero-full-bg[data-slide='2'] .hero-full-bgImg { object-position: 82% 18%; }
+  .hero-full-bg[data-slide='3'] .hero-full-bgImg { object-position: 86% 18%; }
+}
+
+.hero-full-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Slightly darker on the left where the copy sits, smooth fall-off across the
+     models on the right. */
+  background: linear-gradient(
+    90deg,
+    rgba(35, 6, 8, 0.66) 0%,
+    rgba(35, 6, 8, 0.42) 30%,
+    rgba(35, 6, 8, 0.18) 52%,
+    rgba(35, 6, 8, 0.04) 68%,
+    transparent 80%
+  );
+}
+
+@media (max-width: 767.98px) {
+  .hero-full-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(35, 6, 8, 0.78) 0%,
+      rgba(35, 6, 8, 0.25) 45%,
+      transparent 70%
+    );
+  }
+}
+
+.hero-full-panel {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  /* Generous left padding so the copy sits comfortably to the right of the
+     prev arrow (which lives at the very left edge of the slider).
+     The prev arrow is 48px wide at left: 20px (so its right edge = 68px ≈ 4.25rem);
+     we add at least ~4-5rem more breathing room before the headline begins. */
+  padding: 1.75rem 1.35rem 1.75rem 7.5rem;
+}
+
+@media (min-width: 768px) {
+  .hero-full-panel {
+    width: 48%;
+    max-width: 40rem;
+    padding: 2.25rem 1.5rem 2.25rem 9rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-full-panel {
+    width: 46%;
+    padding-left: 10.5rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero-full-panel {
+    padding-left: 12rem;
+  }
+}
+
+.hero-full-copy {
+  max-width: 26rem;
+}
+
+.hero-full-kicker {
+  font-size: 11px;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 189, 0.95) !important;
+  font-weight: 600;
+  margin: 0 0 14px 0 !important;
+  font-family: var(--font-primary, 'Poppins', system-ui, sans-serif) !important;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+
+.hero-full-kicker::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, #e8c48a, rgba(232, 196, 138, 0.15));
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(232, 196, 138, 0.35);
+}
+
+.hero-full-copy h1 {
+  color: #fffefb !important;
+  font-family: var(--font-secondary, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem) !important;
+  line-height: 1.08 !important;
+  font-weight: 700 !important;
+  margin: 0 0 14px 0 !important;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 2px 24px rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 575.98px) {
+  .hero-full-copy h1 {
+    font-size: 1.55rem !important;
+  }
+}
+
+.hero-full-desc {
+  color: rgba(255, 248, 242, 0.94) !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.58 !important;
+  margin: 0 0 1.35rem 0 !important;
+  max-width: 420px;
+  font-family: var(--font-primary, 'Poppins', system-ui, sans-serif) !important;
+  font-weight: 400 !important;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 767.98px) {
+  .hero-full-desc {
+    font-size: 0.875rem !important;
+  }
+}
+
+.hero-full-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.7rem 1.5rem !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 236, 210, 0.55) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  ) !important;
+  color: #fffefb !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+
+.hero-full-cta:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 236, 210, 0.85) !important;
+  color: #fffefb !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}

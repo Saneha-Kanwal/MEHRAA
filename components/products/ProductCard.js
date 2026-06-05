@@ -32,8 +32,8 @@
 'use client'
 
 // Import React hooks
-// useState: Manages component state (data that can change)
-import { useState } from 'react'
+// useState / useEffect: image sync when admin updates product photos
+import { useState, useEffect } from 'react'
 
 // Import Next.js components
 // Link: Client-side navigation (faster than regular <a> tags)
@@ -49,6 +49,29 @@ import { formatCurrency } from '../../lib/utils'
 // getUniqueProductImage: Generates unique image URLs for products
 // Ensures each product gets a unique image even if database has no image
 import { getUniqueProductImage } from '../../lib/utils/product-images'
+
+// Import Virtual Try-On component
+import TryOnButton from '../try-on/TryOnButton'
+import FavoriteButton from './FavoriteButton'
+
+function getPrimaryProductImageUrl(product) {
+  const raw = product?.images?.[0]?.url
+  if (typeof raw !== 'string' || !raw.trim()) return null
+  const u = raw.trim()
+  if (u.startsWith('http://') || u.startsWith('https://') || u.startsWith('/')) return u
+  return `/uploads/products/${u.replace(/^\//, '')}`
+}
+
+function resolveCardImageSrc(product) {
+  const primary = getPrimaryProductImageUrl(product)
+  if (primary) return primary
+  if (!product?.id) return getUniqueProductImage('default')
+  return getUniqueProductImage(product.id, {
+    productTitle: product.title || '',
+    categoryName: product.category?.name || '',
+    styleName: product.category?.name || '',
+  })
+}
 
 /**
  * ProductCard Component
@@ -102,29 +125,12 @@ export default function ProductCard({ product }) {
    * The function is called only once when the component first renders
    * (lazy initialization - more efficient than calling it every render)
    */
-  const [imageSrc, setImageSrc] = useState(() => {
-    // If product doesn't have an ID, use default image
-    if (!product?.id) {
-      return getUniqueProductImage('default')
-    }
-    
-    /**
-     * Generate unique image URL for this product
-     * 
-     * We pass:
-     * - product.id: Ensures uniqueness
-     * - productTitle: Used to match image style to product type
-     * - categoryName: Used to match image style to category
-     * - styleName: Additional style matching parameter
-     * 
-     * This ensures each product gets a unique, style-appropriate image
-     */
-    return getUniqueProductImage(product.id, {
-      productTitle: product.title || '',           // Product title (e.g., "Shalwar Kameez")
-      categoryName: product.category?.name || '',   // Category name (e.g., "Summer Collection")
-      styleName: product.category?.name || ''        // Style name (same as category for now)
-    })
-  })
+  const [imageSrc, setImageSrc] = useState(() => resolveCardImageSrc(product))
+
+  useEffect(() => {
+    setImageError(false)
+    setImageSrc(resolveCardImageSrc(product))
+  }, [product?.id, product?.images?.[0]?.url])
   
   /**
    * Display Price
@@ -237,96 +243,38 @@ export default function ProductCard({ product }) {
    * React converts JSX into HTML elements
    */
   return (
-    // Main Product Card Container - This is the outermost div that wraps the entire product card
-    <div className="product-card h-100 fade-in-scale" style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', background: 'var(--bg-primary)' }}>
-      {/* Link to Product Details Page - Next.js Link component provides client-side navigation */}
-      <Link href={`/products/${product.id}`} className="text-decoration-none" style={{ color: 'inherit', display: 'block', height: '100%' }}>
-        {/* Product Image Container - This div contains the product image and overlay effects */}
-        <div className="product-card-image position-relative" style={{ aspectRatio: '3/4', overflow: 'hidden', backgroundColor: 'var(--bg-light)' }}>
-          {/* Product Image - Next.js Image component with automatic optimization, lazy loading, and responsive sizing */}
-          <Image
-            src={imageSrc}                    // Image URL from state
-            alt={product.title || 'Product'}  // Accessibility text
-            fill                              // Fill parent container
-            className="object-fit-cover"      // Cover entire container
-            sizes="(max-width: 576px) 100vw, (max-width: 768px) 50vw, (max-width: 992px) 33vw, 25vw"
-            style={{ transition: 'transform 0.6s ease', objectFit: 'cover' }}
-            unoptimized={true}                // Skip Next.js optimization
-            priority={false}                 // Don't prioritize (lazy load)
-            loading="lazy"                    // Lazy load image
-            onError={handleImageError}        // Error handler function
-          />
-          
-          {/* Out of Stock Overlay - Appears when product is out of stock, covers image with semi-transparent background */}
-          {!product.inStock && (
-            <div className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style={{ background: 'rgba(0,0,0,0.5)', zIndex: 5 }}>
-              {/* Out of Stock Badge */}
-              <span className="badge" style={{ background: 'var(--danger-color)', fontSize: '0.875rem', padding: '0.5rem 1rem' }}>
-                Out of Stock
-              </span>
-            </div>
-          )}
-          
-          {/* Hover Overlay - Shows "View Details" button on hover */}
-          <div className="product-card-overlay">
-            <div className="d-flex gap-2 justify-content-center align-items-center h-100">
-              {/* View Details Badge */}
-              <span className="badge" style={{ 
-                background: 'var(--primary-color)', // Primary brand color
-                color: 'white',                     // White text
-                padding: '0.75rem 1.5rem',          // Padding for button
-                fontSize: '0.875rem',                // Font size
-                fontWeight: 600,                     // Semi-bold
-                borderRadius: 'var(--radius-md)'     // Rounded corners
-              }}>
-                View Details
-              </span>
-            </div>
-          </div>
+    <article className="product-card h-100">
+      <div className="product-card-image position-relative">
+        <Image
+          src={imageSrc}
+          alt={product.title || 'Product'}
+          fill
+          className="object-fit-cover"
+          sizes="(max-width: 576px) 100vw, (max-width: 768px) 50vw, (max-width: 992px) 33vw, 25vw"
+          style={{ objectFit: 'cover' }}
+          unoptimized
+          loading="lazy"
+          onError={handleImageError}
+        />
+        <FavoriteButton productId={product.id} productTitle={product.title || 'product'} />
+        <TryOnButton product={product} variant="icon" />
+        {!product.inStock && <span className="product-stock-pill">Out of Stock</span>}
+      </div>
+
+      <div className="product-card-body">
+        {product.category && <p className="product-card-category">{product.category.name}</p>}
+        <h3 className="product-card-title">{product.title}</h3>
+        <div className="product-card-meta-row">
+          <p className="product-card-price">{formatCurrency(displayPrice)}</p>
+          <Link href={`/products/${product.id}`} className="product-card-detail-icon" aria-label={`View details for ${product.title}`}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M7 17L17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </Link>
         </div>
-        
-        {/* Product Information Section - Displays product details below the image */}
-        <div className="card-body d-flex flex-column" style={{ padding: '1.5rem' }}>
-          {/* Category Name - Conditionally rendered if category exists */}
-          {product.category && (
-            <p className="mb-2" style={{ 
-              textTransform: 'uppercase',      // UPPERCASE TEXT
-              letterSpacing: '1px',            // Space between letters
-              fontSize: '0.75rem',             // Small font (12px)
-              fontWeight: 600,                 // Semi-bold
-              color: 'var(--text-secondary)'   // Lighter text color
-            }}>
-              {product.category.name}          {/* Display category name */}
-            </p>
-          )}
-          
-          {/* Product Title - Displays product name with line clamp to limit to 2 lines */}
-          <h5 className="mb-3" style={{ 
-            fontSize: '1.125rem',              // 18px font size
-            fontWeight: 600,                   // Semi-bold
-            color: 'var(--text-primary)',      // Primary text color
-            minHeight: '3.5rem',              // Minimum height (prevents layout shift)
-            lineHeight: 1.4,                   // Line spacing
-            display: '-webkit-box',            // Required for line clamp
-            WebkitLineClamp: 2,                // Limit to 2 lines
-            WebkitBoxOrient: 'vertical',       // Vertical orientation
-            overflow: 'hidden'                 // Hide overflow (for ellipsis)
-          }}>
-            {product.title}                    {/* Display product title */}
-          </h5>
-          
-          {/* Price Section - Displays formatted price at bottom of card */}
-          <div className="mt-auto pt-2">
-            <div className="d-flex align-items-baseline gap-2 flex-wrap">
-              {/* Price Display - Shows formatted currency (e.g., "PKR 5,000") */}
-              <span className="h4 mb-0" style={{ color: 'var(--primary-color)', fontWeight: 700, fontSize: '1.5rem' }}>
-                {formatCurrency(displayPrice)}  {/* Format and display price */}
-              </span>
-            </div>
-          </div>
-        </div>
-      </Link>
-    </div>
+      </div>
+    </article>
   )
 }
 

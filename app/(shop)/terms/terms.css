@@ -1,0 +1,226 @@
+/* ============================================================================
+   TERMS & CONDITIONS — Client-side theme parity
+   ----------------------------------------------------------------------------
+   Matches the design language of /cart, /profile/orders, /about:
+   • Light cream background (already inherited from the shop)
+   • Maroon brand gradient title (handled by the unified page-header rule)
+   • Tidy 820px reading width centered, generous responsive gutters
+   • Compact 13-14px body type, Montserrat section headings
+   • Soft white card with maroon accents — no dark hero, no invisible text
+   ============================================================================ */
+
+.terms-page {
+  --terms-maroon: var(--primary-color, #6D1818);
+  --terms-maroon-deep: var(--primary-dark, #561212);
+  --terms-ink: #1f1417;
+  --terms-muted: #6b6066;
+  --terms-border: #efe5e2;
+  padding: 18px 0 56px;
+}
+
+/* The shop wraps everything in <main class="animated-main"> with 80px gutters.
+   Inside the terms page we also center a comfortable reading column. */
+.terms-page .container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ----- HEADER (unified, light theme) ----------------------------------- */
+.terms-page__header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 24px;
+  padding: 8px 0 4px;
+}
+
+.terms-page__kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--terms-maroon);
+  margin: 0 0 10px;
+  opacity: 0.85;
+}
+
+/* Title (maroon gradient) is delivered by the unified page-header rules in
+   globals.css. Override size + center the accent bar under the title. */
+.terms-page .terms-page__title {
+  font-size: clamp(18px, 2.6vw, 22px) !important;
+  margin-bottom: 4px !important;
+  padding-bottom: 6px !important;
+}
+
+.terms-page .terms-page__title::after {
+  left: 50% !important;
+  transform: translateX(-50%) scaleX(1) !important;
+  width: 44px !important;
+  height: 2px !important;
+  animation: none !important;
+}
+
+.terms-page .terms-page__kicker {
+  font-size: 9.5px !important;
+  letter-spacing: 0.28em !important;
+  margin: 0 0 6px !important;
+}
+
+.terms-page .terms-page__lead {
+  max-width: 560px;
+  margin: 8px auto 0 !important;
+  font-size: 11.5px !important;
+  line-height: 1.6 !important;
+}
+
+/* ----- BODY PANEL ------------------------------------------------------ */
+.terms-page__panel {
+  background: #ffffff;
+  border: 1px solid var(--terms-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(31, 22, 22, 0.05);
+  padding: 22px 26px 24px;
+}
+
+.terms-page__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terms-maroon);
+  background: rgba(109, 24, 24, 0.07);
+  border: 1px solid rgba(109, 24, 24, 0.18);
+  border-radius: 999px;
+  margin: 0 0 12px;
+}
+
+.terms-page__meta-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--terms-maroon);
+  box-shadow: 0 0 0 2.5px rgba(109, 24, 24, 0.12);
+}
+
+.terms-page__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.terms-page__section {
+  padding-top: 12px;
+  border-top: 1px dashed var(--terms-border);
+}
+
+.terms-page__section:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Force-override the global `h2` typography (clamp 28-32px) so section
+   headings stay compact and aligned with the rest of the client theme. */
+.terms-page .terms-page__section h2 {
+  font-family: var(--font-heading, 'Montserrat', system-ui, sans-serif) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  margin: 0 0 4px !important;
+  color: var(--terms-ink) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.terms-page .terms-page__section p {
+  margin: 0 0 4px !important;
+  font-size: 11.5px !important;
+  line-height: 1.65 !important;
+  color: var(--terms-muted) !important;
+  font-weight: 400 !important;
+}
+
+.terms-page__section p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ----- CTA CARD AT THE BOTTOM ----------------------------------------- */
+.terms-page__cta {
+  margin: 18px 0 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--terms-maroon-deep) 0%, var(--terms-maroon) 60%, #4d0e12 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(45, 10, 14, 0.18);
+}
+
+.terms-page__cta-text {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 500;
+}
+
+.terms-page__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+}
+
+.terms-page__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  font-family: var(--font-primary, 'Inter', system-ui, sans-serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  text-decoration: none !important;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.terms-page__btn--solid {
+  background: #ffffff !important;
+  color: var(--terms-maroon-deep) !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+.terms-page__btn--solid:hover {
+  color: var(--terms-maroon-deep) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.24);
+}
+
+.terms-page__btn--outline {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+.terms-page__btn--outline:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  transform: translateY(-1px);
+}
+
+/* ----- RESPONSIVE ----------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .terms-page { padding: 12px 0 32px; }
+  .terms-page .container { padding: 0 12px; }
+  .terms-page__panel { padding: 16px 14px 18px; border-radius: 12px; }
+  .terms-page .terms-page__section h2 { font-size: 12px !important; }
+  .terms-page .terms-page__section p { font-size: 11px !important; }
+  .terms-page .terms-page__lead { font-size: 11px !important; }
+  .terms-page__cta { padding: 14px 16px; }
+  .terms-page__btn { height: 30px; font-size: 10px; padding: 0 12px; }
+}

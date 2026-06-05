@@ -33,11 +33,11 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }) {
   const price = product?.salePrice || product?.price || 0
   const subtotal = price * item.quantity
 
-  // Only use external URLs, local paths will use unique placeholder
-  // Pass product title and category to match the correct style
-  const displayImage = dbImage && dbImage.startsWith('http') 
-    ? dbImage 
-    : getUniqueProductImage(product?.id, {
+  const displayImage =
+    dbImage &&
+    (dbImage.startsWith('http://') || dbImage.startsWith('https://') || dbImage.startsWith('/'))
+      ? dbImage
+      : getUniqueProductImage(product?.id, {
         productTitle: product?.title || '',
         categoryName: product?.category?.name || '',
         styleName: product?.category?.name || ''

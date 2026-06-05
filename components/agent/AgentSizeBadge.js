@@ -6,8 +6,8 @@ export default function AgentSizeBadge({ recommendation, isBoundary = false }) {
   const confidenceColor = recommendation.confidence >= 0.8 
     ? 'var(--success-color, #27ae60)' 
     : recommendation.confidence >= 0.6 
-    ? 'var(--info-color, #3498db)' 
-    : 'var(--warning-color, #f39c12)'
+    ? 'var(--info-color, #6D1818)' 
+    : 'var(--warning-color, #6D1818)'
 
   return (
     <div

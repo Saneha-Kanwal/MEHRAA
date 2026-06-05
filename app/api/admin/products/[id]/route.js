@@ -285,7 +285,8 @@ export async function PUT(request, { params }) {
       for (const img of imagesToDelete) {
         // Delete file
         try {
-          const filepath = path.join(process.cwd(), 'public', img.url)
+          const rel = (img.url || '').replace(/^\//, '')
+          const filepath = path.join(process.cwd(), 'public', rel)
           await fs.unlink(filepath).catch(() => {}) // Ignore errors if file doesn't exist
         } catch (e) {
           // Ignore file deletion errors
@@ -454,7 +455,8 @@ export async function DELETE(request, { params }) {
     // Delete image files
     for (const img of product.images) {
       try {
-        const filepath = path.join(process.cwd(), 'public', img.url)
+        const rel = (img.url || '').replace(/^\//, '')
+        const filepath = path.join(process.cwd(), 'public', rel)
         await fs.unlink(filepath).catch(() => {}) // Ignore errors if file doesn't exist
       } catch (e) {
         // Ignore file deletion errors

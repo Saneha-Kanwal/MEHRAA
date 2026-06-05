@@ -1,105 +1,143 @@
+import Link from 'next/link'
+
+import { ShopReveal } from '../ShopReveal'
+import '../shop-reveal.css'
+import './terms.css'
+
 export const metadata = {
-  title: 'Terms & Conditions - Elegance Boutique',
-  description: 'Terms and conditions for shopping at Elegance Boutique',
+  title: 'Terms & Conditions - MEHRAA',
+  description: 'Terms and conditions for shopping at MEHRAA.',
 }
+
+const SECTIONS = [
+  {
+    title: '1. Acceptance of terms',
+    body: [
+      'By accessing and using MEHRAA’s website and services, you accept and agree to be bound by the terms and conditions set out here. If you do not agree, please do not use our services.',
+    ],
+  },
+  {
+    title: '2. Account registration',
+    body: [
+      'To place an order, you may need to create an account with accurate, complete information. You are responsible for keeping your login details confidential and for all activity under your account.',
+    ],
+  },
+  {
+    title: '3. Products and pricing',
+    body: [
+      'All products are subject to availability. We may discontinue any product at any time. Prices are shown in Pakistani Rupees (PKR) and may change without notice. Sale prices apply for the period shown or until stock runs out.',
+    ],
+  },
+  {
+    title: '4. Orders and payment',
+    body: [
+      'Orders are subject to availability and acceptance by MEHRAA. Where Cash on Delivery (COD) is offered, payment is due when your order is delivered, for the total shown at checkout including applicable charges.',
+    ],
+  },
+  {
+    title: '5. Shipping and delivery',
+    body: [
+      'We deliver to addresses within Pakistan unless otherwise stated on the site. Shipping charges and estimates are shown at checkout. Delivery times are estimates and may vary by location or circumstances outside our control. You are responsible for accurate delivery details.',
+    ],
+  },
+  {
+    title: '6. Order confirmation',
+    body: [
+      'After you place an order, you should receive confirmation through the website or associated communication flows. Please review your order details and contact us promptly if something looks incorrect.',
+    ],
+  },
+  {
+    title: '7. Product information',
+    body: [
+      'We aim for accurate descriptions, images, and product information. We do not warrant that all content is error-free or that colours will exactly match every display. Images are illustrative.',
+    ],
+  },
+  {
+    title: '8. Stock availability',
+    body: [
+      'If an item is unavailable after you order, we will notify you and may offer substitution where appropriate, or cancellation of that line item, in line with our policies.',
+    ],
+  },
+  {
+    title: '9. User responsibilities',
+    body: [
+      'You agree to use MEHRAA only for lawful purposes and in line with these terms. Keep your account information up to date.',
+    ],
+  },
+  {
+    title: '10. Limitation of liability',
+    body: [
+      'To the extent permitted by law, MEHRAA shall not be liable for indirect, incidental, special, or consequential damages arising from your use of the site or products.',
+    ],
+  },
+  {
+    title: '11. Changes to terms',
+    body: [
+      'We may update these Terms & Conditions at any time. Changes take effect when posted on this page. Continued use of the site after changes constitutes acceptance of the updated terms.',
+    ],
+  },
+  {
+    title: '12. Contact',
+    body: [
+      'If you have questions about these Terms & Conditions, please reach out through the contact options provided on the website or our customer support channels.',
+    ],
+  },
+]
 
 export default function TermsPage() {
+  const updated = new Date().toLocaleDateString('en-PK', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
+
   return (
-    <div className="container my-5">
-      <div className="row justify-content-center">
-        <div className="col-md-8">
-          <h1 className="display-4 mb-4 text-center">Terms & Conditions</h1>
-          
-          <div className="card shadow-sm mb-4">
-            <div className="card-body p-5">
-              <p className="text-muted mb-4">
-                <strong>Last Updated:</strong> {new Date().toLocaleDateString('en-PK', { year: 'numeric', month: 'long', day: 'numeric' })}
-              </p>
+    <section className="terms-page">
+      <div className="container">
+        <header className="terms-page__header">
+          <p className="terms-page__kicker">Legal</p>
+          <h1 className="terms-page__title">Terms &amp; Conditions</h1>
+          <p className="terms-page__lead">
+            Clear, readable terms for shopping on MEHRAA — Pakistani fashion with the same care we bring to product
+            pages and checkout.
+          </p>
+        </header>
 
-              <h2 className="h3 mb-3">1. Acceptance of Terms</h2>
-              <p>
-                By accessing and using Elegance Boutique's website and services, you accept and agree to be bound by 
-                the terms and conditions set forth below. If you do not agree to these terms, please do not use our services.
-              </p>
+        <ShopReveal>
+          <article className="terms-page__panel">
+            <div className="terms-page__meta">
+              <span className="terms-page__meta-dot" aria-hidden></span>
+              Last updated · {updated}
+            </div>
+            <div className="terms-page__sections">
+              {SECTIONS.map((s) => (
+                <section key={s.title} className="terms-page__section">
+                  <h2>{s.title}</h2>
+                  {s.body.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </section>
+              ))}
+            </div>
+          </article>
+        </ShopReveal>
 
-              <h2 className="h3 mt-4 mb-3">2. Account Registration</h2>
-              <p>
-                To make a purchase, you must create an account by providing accurate and complete information. 
-                You are responsible for maintaining the confidentiality of your account credentials and for all 
-                activities that occur under your account.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">3. Products and Pricing</h2>
-              <p>
-                All products are subject to availability. We reserve the right to discontinue any product at any time. 
-                Prices are displayed in Pakistani Rupees (PKR) and are subject to change without notice. 
-                Sale prices are valid for the duration specified or until stock runs out.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">4. Orders and Payment</h2>
-              <p>
-                All orders are subject to product availability and acceptance by Elegance Boutique. 
-                We currently accept Cash on Delivery (COD) as the only payment method. Payment is due upon delivery 
-                of your order. By placing an order, you agree to pay the total amount including product prices and 
-                shipping charges as displayed at checkout.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">5. Shipping and Delivery</h2>
-              <p>
-                We deliver to addresses within Pakistan only. Shipping charges are calculated and displayed at checkout. 
-                Delivery times are estimates and may vary based on location and circumstances beyond our control. 
-                You are responsible for providing accurate delivery information.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">6. Order Confirmation</h2>
-              <p>
-                After placing an order, you will receive an order confirmation through our website. 
-                You are responsible for confirming delivery once you receive your order. 
-                If you do not receive your order or have concerns, please contact us promptly.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">7. Product Information</h2>
-              <p>
-                We strive to provide accurate product descriptions, images, and information. However, we do not warrant 
-                that product descriptions, colors, or other content is completely accurate, complete, reliable, current, 
-                or error-free. Product images are for illustrative purposes and may not reflect the exact appearance of the item.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">8. Stock Availability</h2>
-              <p>
-                Products are subject to stock availability. If an item becomes unavailable after you place an order, 
-                we will notify you and provide options for replacement or cancellation of that item.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">9. User Responsibilities</h2>
-              <p>
-                You agree to use our services only for lawful purposes and in accordance with these Terms & Conditions. 
-                You are responsible for ensuring that your account information is accurate and up-to-date.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">10. Limitation of Liability</h2>
-              <p>
-                Elegance Boutique shall not be liable for any indirect, incidental, special, or consequential damages 
-                arising out of or in connection with your use of our services or products.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">11. Changes to Terms</h2>
-              <p>
-                We reserve the right to modify these Terms & Conditions at any time. Changes will be effective immediately 
-                upon posting on our website. Your continued use of our services after changes are posted constitutes 
-                your acceptance of the modified terms.
-              </p>
-
-              <h2 className="h3 mt-4 mb-3">12. Contact Information</h2>
-              <p className="mb-0">
-                If you have any questions about these Terms & Conditions, please contact us through our website 
-                or customer service channels.
-              </p>
+        <ShopReveal>
+          <div className="terms-page__cta">
+            <p className="terms-page__cta-text">
+              Questions? Visit our About page or continue shopping — we are glad you are here.
+            </p>
+            <div className="terms-page__cta-actions">
+              <Link href="/products" className="terms-page__btn terms-page__btn--solid">
+                Shop Collection
+              </Link>
+              <Link href="/about" className="terms-page__btn terms-page__btn--outline">
+                About MEHRAA
+              </Link>
             </div>
           </div>
-        </div>
+        </ShopReveal>
       </div>
-    </div>
+    </section>
   )
 }
-

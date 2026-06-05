@@ -177,17 +177,10 @@ function ProductFiltersContent({ categories, colors, selectedCategory, selectedC
   }
 
   return (
-    <div className="product-filters-horizontal">
-      <div className="product-filters-card">
-        <div className="product-filters-header">
-          <div className="product-filters-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-            </svg>
-            <span>Filters</span>
-          </div>
-        </div>
-        <div className="product-filters-content">
+    <div className="product-filters-modern-shell">
+      <div className="product-filters-horizontal">
+        <div className="product-filters-card">
+          <div className="product-filters-content">
           <div className="product-filter-item">
             <label htmlFor="categoryFilter" className="product-filter-label">
               Category
@@ -230,14 +223,15 @@ function ProductFiltersContent({ categories, colors, selectedCategory, selectedC
             <button
               className="product-filter-clear-btn"
               onClick={clearFilters}
+              aria-label="Clear filters"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>
-              <span>Clear Filters</span>
             </button>
           )}
+          </div>
         </div>
       </div>
     </div>

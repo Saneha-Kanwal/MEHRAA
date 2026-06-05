@@ -38,10 +38,14 @@ const nextConfig = {
     maxFileSize: '5mb',
   },
   // Webpack configuration to resolve lib directory
-  webpack: (config) => {
+  webpack: (config, { dev }) => {
     config.resolve.alias = {
       ...config.resolve.alias,
       '@': __dirname,
+    }
+    // Disk pack cache can throw ENOENT on rename (race/corrupt .next/cache). Memory cache in dev avoids it.
+    if (dev) {
+      config.cache = { type: 'memory' }
     }
     return config
   },

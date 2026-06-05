@@ -52,8 +52,8 @@ import ThemeInit from '../components/ui/ThemeInit'
  * - description: The meta description used by search engines
  */
 export const metadata = {
-  title: 'Elegance Boutique - Women\'s Clothing',
-  description: 'Shop the latest women\'s fashion at Elegance Boutique. Summer and Winter collections available.',
+  title: 'MEHRAA - Premium Pakistani Dresses',
+  description: 'Luxury Pakistani fashion with a modern AI-powered shopping experience.',
 }
 
 /**

@@ -172,10 +172,10 @@ export default function RegisterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="auth-form">
+    <form onSubmit={handleSubmit} className="mehraa-auth-form" noValidate>
       {error && (
-        <div className="auth-error" role="alert">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <div className="mehraa-auth-error" role="alert">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="8" x2="12" y2="12"></line>
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -183,77 +183,71 @@ export default function RegisterForm() {
           <span>{error}</span>
         </div>
       )}
-      
-      <div className="auth-form-group">
-        <label htmlFor="name" className="auth-label">
-          Full Name
-        </label>
+
+      <div className="mehraa-auth-field">
+        <label htmlFor="name" className="visually-hidden">Full Name</label>
         <input
-          type="text"
-          className="auth-input"
           id="name"
           name="name"
+          type="text"
+          autoComplete="name"
+          className="mehraa-auth-input"
+          placeholder="Full Name"
           value={formData.name}
           onChange={handleChange}
           required
           maxLength={100}
           disabled={loading}
-          placeholder="Enter your full name"
         />
       </div>
 
-      <div className="auth-form-group">
-        <label htmlFor="email" className="auth-label">
-          Email
-        </label>
+      <div className="mehraa-auth-field">
+        <label htmlFor="email" className="visually-hidden">Email Address</label>
         <input
-          type="email"
-          className="auth-input"
           id="email"
           name="email"
+          type="email"
+          autoComplete="email"
+          className="mehraa-auth-input"
+          placeholder="Email Address"
           value={formData.email}
           onChange={handleChange}
           required
           disabled={loading}
-          placeholder="Enter your email"
         />
       </div>
 
-      <div className="auth-form-group">
-        <label htmlFor="password" className="auth-label">
-          Password
-        </label>
+      <div className="mehraa-auth-field">
+        <label htmlFor="password" className="visually-hidden">Password</label>
         <input
-          type="password"
-          className="auth-input"
           id="password"
           name="password"
+          type="password"
+          autoComplete="new-password"
+          className="mehraa-auth-input"
+          placeholder="Password (min. 8 characters)"
           value={formData.password}
           onChange={handleChange}
           required
-          disabled={loading}
           minLength={8}
-          placeholder="Enter your password"
+          disabled={loading}
         />
-        <small className="auth-help-text">
-          Password must be at least 8 characters
-        </small>
       </div>
 
       <button
         type="submit"
-        className="auth-submit-btn"
+        className="mehraa-auth-submit"
         disabled={loading}
       >
         {loading ? (
           <>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="auth-spinner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mehraa-auth-spinner">
               <path d="M21 12a9 9 0 1 1-6.219-8.56" />
             </svg>
-            <span>Creating account...</span>
+            <span>Creating account…</span>
           </>
         ) : (
-          <span>Register</span>
+          <span>Sign Up</span>
         )}
       </button>
     </form>

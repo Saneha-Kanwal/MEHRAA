@@ -1,6 +1,7 @@
 import ProductGrid from '../../../components/products/ProductGrid'
 import ProductFilters from '../../../components/products/ProductFilters'
 import prisma from '../../../lib/db'
+import { resolveCategoryIdForFilter } from '../../../lib/products/resolveCategoryIdForFilter'
 
 // Force dynamic rendering - this page uses searchParams for filtering
 export const dynamic = 'force-dynamic'
@@ -29,9 +30,11 @@ async function getProducts(searchParams) {
       },
     }
 
-    // Apply category filter
     if (categoryId) {
-      where.categoryId = categoryId
+      const resolved = await resolveCategoryIdForFilter(categoryId)
+      if (resolved) {
+        where.categoryId = resolved
+      }
     }
 
     // Apply color filter - combine with stock quantity check
@@ -160,8 +163,8 @@ export default async function ProductsPage({ searchParams }) {
   ])
 
   return (
-    <section className="section" style={{ paddingTop: '2rem' }}>
-      <div className="container">
+    <section className="section products-section" style={{ paddingTop: '2rem' }}>
+      <div className="container-fluid px-0">
         <div className="section-title text-start mb-5">
           <h1 className="mb-2">Our Products</h1>
           <p className="mb-0">Discover our complete collection of elegant fashion pieces</p>

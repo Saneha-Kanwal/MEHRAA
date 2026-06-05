@@ -24,7 +24,7 @@ export default function AgentMessage({ message }) {
           padding: '10px 14px',
           borderRadius: '18px',
           backgroundColor: isUser 
-            ? 'var(--primary-color, #ff6b9d)' 
+            ? 'var(--primary-color, #6D1818)' 
             : 'var(--bg-primary)',
           color: isUser ? 'white' : 'var(--text-primary, #374151)',
           fontSize: '14px',
@@ -80,7 +80,7 @@ export default function AgentMessage({ message }) {
               borderRadius: '8px',
               fontSize: '12px',
               fontWeight: '600',
-              color: isUser ? 'white' : 'var(--primary-color, #ff6b9d)',
+              color: isUser ? 'white' : 'var(--primary-color, #6D1818)',
               border: isUser ? 'none' : '1px solid rgba(255, 107, 157, 0.2)',
               animation: 'fadeInScale 0.4s ease-out'
             }}

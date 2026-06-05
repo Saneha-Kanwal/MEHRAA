@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import TryOnButton from '../try-on/TryOnButton'
 
 export default function AgentProductCard({ product, sizeHint = null }) {
   const displayPrice = product.sale_price || product.price
@@ -23,7 +24,7 @@ export default function AgentProductCard({ product, sizeHint = null }) {
       onMouseEnter={(e) => {
         e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.12)'
         e.currentTarget.style.transform = 'translateY(-4px)'
-        e.currentTarget.style.borderColor = 'var(--primary-color, #ff6b9d)'
+        e.currentTarget.style.borderColor = 'var(--primary-color, #6D1818)'
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)'
@@ -31,8 +32,7 @@ export default function AgentProductCard({ product, sizeHint = null }) {
         e.currentTarget.style.borderColor = 'var(--border-color, #e9ecef)'
       }}
     >
-      <Link href={`/products/${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-        <div style={{ display: 'flex', gap: '14px' }}>
+      <div style={{ display: 'flex', gap: '14px' }}>
           {/* Product Image */}
           <div
             style={{
@@ -42,9 +42,11 @@ export default function AgentProductCard({ product, sizeHint = null }) {
               overflow: 'hidden',
               backgroundColor: 'var(--bg-secondary, #f8f9fa)',
               flexShrink: 0,
-              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)'
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+              position: 'relative',
             }}
           >
+            <Link href={`/products/${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
             <img
               src={product.image_url}
               alt={product.name}
@@ -64,6 +66,11 @@ export default function AgentProductCard({ product, sizeHint = null }) {
                 e.target.style.transform = 'scale(1)'
               }}
             />
+            </Link>
+            <div style={{ position: 'absolute', top: '6px', right: '6px', zIndex: 5 }}>
+              <TryOnButton product={product} variant="icon" />
+            </div>
+            
           </div>
 
           {/* Product Info */}
@@ -89,7 +96,7 @@ export default function AgentProductCard({ product, sizeHint = null }) {
                 style={{
                   fontSize: '18px',
                   fontWeight: '700',
-                  color: 'var(--primary-color, #ff6b9d)',
+                  color: 'var(--primary-color, #6D1818)',
                   background: 'linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
@@ -123,8 +130,8 @@ export default function AgentProductCard({ product, sizeHint = null }) {
                     ? 'linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(52, 152, 219, 0.2) 100%)' 
                     : 'linear-gradient(135deg, rgba(243, 156, 18, 0.1) 0%, rgba(243, 156, 18, 0.2) 100%)',
                   color: product.stock && product.stock[sizeHint.recommended] > 0 
-                    ? 'var(--info-color, #3498db)' 
-                    : 'var(--warning-color, #f39c12)',
+                    ? 'var(--info-color, #6D1818)' 
+                    : 'var(--warning-color, #6D1818)',
                   borderRadius: '8px',
                   fontSize: '11px',
                   fontWeight: '600',
@@ -152,7 +159,22 @@ export default function AgentProductCard({ product, sizeHint = null }) {
             </div>
           </div>
         </div>
-      </Link>
+      <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'flex-end' }}>
+        <Link
+          href={`/products/${product.id}`}
+          style={{
+            textDecoration: 'none',
+            padding: '7px 12px',
+            borderRadius: '8px',
+            border: '1px solid #d8dee9',
+            color: 'var(--text-primary, #2c3e50)',
+            fontSize: '12px',
+            fontWeight: 600,
+          }}
+        >
+          View Details
+        </Link>
+      </div>
     </div>
   )
 }

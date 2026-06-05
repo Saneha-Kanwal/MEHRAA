@@ -25,36 +25,6 @@ export default function AgentInput({ onSend, disabled = false }) {
         alignItems: 'center'
       }}
     >
-      {/* Attachment Icon */}
-      <button
-        type="button"
-        style={{
-          background: 'none',
-          border: 'none',
-          color: 'var(--text-secondary, #6b7280)',
-          cursor: 'pointer',
-          padding: '8px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: '8px',
-          transition: 'all 0.2s ease',
-          flexShrink: 0
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.background = 'var(--bg-secondary, #f3f4f6)'
-          e.currentTarget.style.color = 'var(--primary-color, #ff6b9d)'
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.background = 'none'
-          e.currentTarget.style.color = 'var(--text-secondary, #6b7280)'
-        }}
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
-        </svg>
-      </button>
-      
       <input
         type="text"
         value={input}
@@ -73,7 +43,7 @@ export default function AgentInput({ onSend, disabled = false }) {
           color: 'var(--text-primary, #374151)'
         }}
         onFocus={(e) => {
-          e.target.style.borderColor = 'var(--primary-color, #ff6b9d)'
+          e.target.style.borderColor = 'var(--primary-color, #6D1818)'
           e.target.style.background = 'var(--bg-primary)'
           e.target.style.boxShadow = '0 0 0 3px rgba(255, 107, 157, 0.1)'
         }}
@@ -91,7 +61,7 @@ export default function AgentInput({ onSend, disabled = false }) {
           padding: '10px 20px',
           background: disabled || !input.trim() 
             ? 'var(--text-light, #e5e7eb)' 
-            : 'linear-gradient(135deg, var(--primary-color, #ff6b9d) 0%, var(--primary-dark, #e55a8a) 100%)',
+            : 'linear-gradient(135deg, var(--primary-color, #6D1818) 0%, var(--primary-dark, #561212) 100%)',
           color: 'white',
           border: 'none',
           borderRadius: '24px',
@@ -102,7 +72,8 @@ export default function AgentInput({ onSend, disabled = false }) {
           boxShadow: disabled || !input.trim() 
             ? 'none' 
             : '0 2px 8px rgba(255, 107, 157, 0.3)',
-          flexShrink: 0
+          flexShrink: 0,
+          marginRight: '10px',
         }}
         onMouseEnter={(e) => {
           if (!disabled && input.trim()) {

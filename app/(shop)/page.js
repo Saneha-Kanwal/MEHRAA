@@ -2,23 +2,21 @@ import ProductGrid from '../../components/products/ProductGrid'
 import ProductFilters from '../../components/products/ProductFilters'
 import HeroSlider from '../../components/ui/HeroSlider'
 import prisma from '../../lib/db'
+import { resolveCategoryIdForFilter } from '../../lib/products/resolveCategoryIdForFilter'
 
 // Force dynamic rendering to ensure products are fetched on each request
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: 'Home - Elegance Boutique',
-  description: 'Shop the latest women\'s fashion in Pakistan',
+  title: 'MEHRAA - Premium Pakistani Fashion',
+  description: 'Shop premium Pakistani dresses with AI-powered try on',
 }
 
 async function getProducts(searchParams) {
   try {
     const categoryId = searchParams?.category
     const color = searchParams?.color
-    const page = parseInt(searchParams?.page || '1')
-    const limit = 20
-
-    const skip = (page - 1) * limit
+    const limit = 10000
 
     // Build where clause - ensure variations with stock exist
     const where = {
@@ -31,9 +29,11 @@ async function getProducts(searchParams) {
       },
     }
 
-    // Apply category filter
     if (categoryId) {
-      where.categoryId = categoryId
+      const resolved = await resolveCategoryIdForFilter(categoryId)
+      if (resolved) {
+        where.categoryId = resolved
+      }
     }
 
     // Apply color filter - combine with stock quantity check
@@ -48,7 +48,7 @@ async function getProducts(searchParams) {
       }
     }
 
-    // Get products with pagination
+    // Get all products on one page
     const [products, total] = await Promise.all([
       prisma.product.findMany({
         where,
@@ -74,7 +74,6 @@ async function getProducts(searchParams) {
             },
           },
         },
-        skip,
         take: limit,
         orderBy: {
           createdAt: 'desc',
@@ -102,24 +101,14 @@ async function getProducts(searchParams) {
 
     return {
       products: formattedProducts,
-      pagination: {
-        page,
-        limit,
-        total,
-        totalPages: Math.ceil(total / limit),
-      },
+      pagination: null,
     }
   } catch (error) {
     console.error('Get products error:', error)
     // Return empty array on error but log the error for debugging
     return { 
       products: [], 
-      pagination: { 
-        page: 1, 
-        limit: 20, 
-        total: 0, 
-        totalPages: 0 
-      } 
+      pagination: null, 
     }
   }
 }
@@ -180,13 +169,8 @@ export default async function HomePage({ searchParams }) {
       </section>
 
       {/* Products Section */}
-      <section className="section">
-        <div className="container">
-          <div className="section-title">
-            <h2>Featured Products</h2>
-            <p>Discover our handpicked collection of elegant fashion pieces</p>
-          </div>
-          
+      <section className="section products-section">
+        <div className="container-fluid px-0">
           <div className="products-layout">
             <div className="products-filters-bar mb-4">
               <ProductFilters 

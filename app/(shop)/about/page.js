@@ -1,320 +1,206 @@
 import Image from 'next/image'
+import Link from 'next/link'
+
+import { ShopReveal } from '../ShopReveal'
+import './about.css'
 
 export const metadata = {
-  title: 'About Us - Elegance Boutique',
-  description: 'Learn more about Elegance Boutique, your trusted destination for women\'s fashion in Pakistan',
+  title: 'About Us - MEHRAA',
+  description:
+    'MEHRAA — premium Pakistani fashion with AI shopping help, virtual try-on, and a streamlined store experience.',
 }
+
+function IconChat() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  )
+}
+
+function IconSpark() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+      <path d="M12 8l1.5 3.5L17 13l-3.5 1.5L12 18l-1.5-3.5L7 13l3.5-1.5L12 8z" />
+    </svg>
+  )
+}
+
+function IconFilter() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M4 6h16M7 12h10M10 18h4" />
+    </svg>
+  )
+}
+
+function IconHeart() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+    </svg>
+  )
+}
+
+function IconCart() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <circle cx="9" cy="20" r="1" />
+      <circle cx="17" cy="20" r="1" />
+      <path d="M3 3h2l.4 2M7 13h10l3-8H5.4M7 13L5.4 5M7 13l-1.5 6h11" />
+    </svg>
+  )
+}
+
+function IconUser() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </svg>
+  )
+}
+
+const FEATURES = [
+  {
+    icon: IconChat,
+    title: 'Style & size assistant',
+    text: 'Use the in-site chat to explore outfits, get size guidance, and narrow down products that match what you describe.',
+    href: '/products',
+    linkLabel: 'Browse products',
+  },
+  {
+    icon: IconSpark,
+    title: 'Virtual try-on',
+    text: 'On supported pieces, upload your photo to generate a try-on preview and compare it with your original side by side.',
+    href: '/products',
+    linkLabel: 'Shop with try-on',
+  },
+  {
+    icon: IconFilter,
+    title: 'Filters that match how you shop',
+    text: 'On the home catalog, filter by category and color so you spend less time scrolling and more time finding the right look.',
+    href: '/',
+    linkLabel: 'View catalog',
+  },
+  {
+    icon: IconHeart,
+    title: 'Favorites',
+    text: 'Save products you love from the grid and open your favorites list whenever you are ready to decide.',
+    href: '/favorites',
+    linkLabel: 'Open favorites',
+  },
+  {
+    icon: IconCart,
+    title: 'Cart & checkout',
+    text: 'Add items to your cart and move through checkout in a clear, step-by-step flow built for this store.',
+    href: '/cart',
+    linkLabel: 'Go to cart',
+  },
+  {
+    icon: IconUser,
+    title: 'Profile & orders',
+    text: 'When you have an account, manage your profile and review order history from your dashboard.',
+    href: '/profile',
+    linkLabel: 'Your profile',
+  },
+]
 
 export default function AboutPage() {
   return (
-    <section className="section" style={{ paddingTop: '3rem', paddingBottom: '4rem' }}>
-      <div className="container">
-        {/* Hero Section */}
-        <div className="text-center mb-5">
-          <h1 className="display-3 fw-bold mb-3" style={{ 
-            color: 'var(--text-primary)',
-            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-            fontWeight: 700
-          }}>
-            About Elegance Boutique
-          </h1>
-          <p className="lead" style={{ 
-            fontSize: 'clamp(1rem, 2vw, 1.25rem)',
-            color: 'var(--text-secondary)',
-            maxWidth: '700px',
-            margin: '0 auto'
-          }}>
-            Your trusted destination for elegant women's fashion in Pakistan
+    <div className="about-page">
+      <section className="about-page__hero">
+        <div className="about-page__hero-inner">
+          <p className="about-page__kicker">Pakistani fashion, thoughtfully digital</p>
+          <h1 className="about-page__title">About MEHRAA</h1>
+          <p className="about-page__lead">
+            MEHRAA is a premium Pakistani fashion storefront that pairs curated pieces with tools you can actually use
+            today—smart discovery, virtual try-on, and a calm path from browse to buy.
           </p>
+          <Link className="about-page__hero-cta" href="/products">
+            Explore the collection
+          </Link>
         </div>
+      </section>
 
-        {/* Main Content */}
-        <div className="row g-5 mb-5">
-          {/* Welcome Section */}
-          <div className="col-lg-6">
-            <div className="card shadow-lg border-0 h-100" style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
-              <div className="card-body p-4 p-md-5">
-                <h2 className="h3 fw-bold mb-4" style={{ 
-                  color: 'var(--primary-color)',
-                  fontSize: '1.75rem'
-                }}>
-                  Welcome to Elegance Boutique
-                </h2>
-                <p className="mb-4" style={{ 
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.8,
-                  color: 'var(--text-secondary)'
-                }}>
-                  At Elegance Boutique, we believe that every woman deserves to feel confident, beautiful, and stylish. 
-                  We are a premier online destination for women's fashion in Pakistan, offering a curated collection 
-                  of high-quality clothing that combines contemporary trends with timeless elegance.
-                </p>
-                <p style={{ 
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.8,
-                  color: 'var(--text-secondary)'
-                }}>
-                  Our mission is to provide Pakistani women with access to fashionable, affordable, and high-quality 
-                  clothing that reflects their unique style and personality. We strive to make shopping for women's 
-                  fashion convenient, enjoyable, and accessible to everyone across Pakistan.
-                </p>
-              </div>
+      <ShopReveal>
+        <section className="about-page__story">
+          <div className="about-page__story-grid">
+            <div>
+              <h2>Why we built this experience</h2>
+              <p>
+                Shopping for unstitched and ready-to-wear should feel as considered as the craft behind the clothes. We
+                focus on clear product presentation, honest filters, and assistive features that respect your time.
+              </p>
+              <p>
+                Whether you are dressing for Eid, a wedding, or everyday elegance, MEHRAA is designed to help you compare
+                options, preview looks on yourself where try-on is available, and check out with confidence.
+              </p>
             </div>
-          </div>
-
-          {/* Image Section */}
-          <div className="col-lg-6">
-            <div className="position-relative" style={{ 
-              height: '100%',
-              minHeight: '400px',
-              borderRadius: 'var(--radius-lg)',
-              overflow: 'hidden',
-              background: 'var(--bg-light)'
-            }}>
+            <div className="about-page__story-visual">
               <Image
-                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop&q=90"
-                alt="Elegance Boutique Fashion"
+                src="/images/hero-carousel-1.png"
+                alt="MEHRAA collection styling"
                 fill
-                className="object-fit-cover"
-                sizes="(max-width: 992px) 100vw, 50vw"
-                style={{ borderRadius: 'var(--radius-lg)' }}
+                sizes="(max-width: 900px) 100vw, 45vw"
+                priority
               />
+              <div className="about-page__story-badge">
+                In-store mood, online clarity — the same maroon palette and typography you see across MEHRAA.
+              </div>
             </div>
           </div>
-        </div>
+        </section>
+      </ShopReveal>
 
-        {/* What We Offer */}
-        <div className="row g-4 mb-5">
-          <div className="col-12">
-            <div className="card shadow-lg border-0" style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
-              <div className="card-body p-4 p-md-5">
-                <h2 className="h3 fw-bold mb-4 text-center" style={{ 
-                  color: 'var(--text-primary)',
-                  fontSize: '1.75rem'
-                }}>
-                  What We Offer
-                </h2>
-                <p className="text-center mb-4" style={{ 
-                  fontSize: '1.0625rem',
-                  color: 'var(--text-secondary)',
-                  maxWidth: '800px',
-                  margin: '0 auto 2rem'
-                }}>
-                  Elegance Boutique features a carefully selected range of women's clothing, designed to meet 
-                  the diverse fashion needs of modern Pakistani women.
-                </p>
-                
-                <div className="row g-4">
-                  <div className="col-md-6">
-                    <div className="d-flex align-items-start gap-3">
-                      <div style={{ 
-                        width: '60px',
-                        height: '60px',
-                        borderRadius: 'var(--radius-full)',
-                        background: 'linear-gradient(135deg, var(--primary-color), var(--primary-dark))',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0
-                      }}>
-                        <span style={{ fontSize: '1.5rem' }}>☀️</span>
-                      </div>
-                      <div>
-                        <h4 className="fw-bold mb-2" style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>
-                          Summer Collection
-                        </h4>
-                        <p style={{ 
-                          fontSize: '1rem',
-                          lineHeight: 1.7,
-                          color: 'var(--text-secondary)',
-                          margin: 0
-                        }}>
-                          Light, breezy, and comfortable outfits perfect for the warm months. 
-                          Stay cool and stylish with our summer essentials.
-                        </p>
-                      </div>
+      <section className="about-page__features">
+        <div className="about-page__features-inner">
+          <ShopReveal>
+            <div className="about-page__section-head">
+              <h2>What you can do on MEHRAA</h2>
+              <p>Everything below is live in this website — no placeholder promises, just the tools and flows we ship.</p>
+            </div>
+          </ShopReveal>
+
+          <div className="about-page__feature-grid">
+            {FEATURES.map((f, i) => {
+              const Ico = f.icon
+              return (
+                <ShopReveal key={f.title} style={{ transitionDelay: `${i * 0.05}s` }}>
+                  <article className="about-page__card">
+                    <div className="about-page__card-icon" aria-hidden>
+                      <Ico />
                     </div>
-                  </div>
-                  
-                  <div className="col-md-6">
-                    <div className="d-flex align-items-start gap-3">
-                      <div style={{ 
-                        width: '60px',
-                        height: '60px',
-                        borderRadius: 'var(--radius-full)',
-                        background: 'linear-gradient(135deg, var(--primary-color), var(--primary-dark))',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0
-                      }}>
-                        <span style={{ fontSize: '1.5rem' }}>❄️</span>
-                      </div>
-                      <div>
-                        <h4 className="fw-bold mb-2" style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>
-                          Winter Collection
-                        </h4>
-                        <p style={{ 
-                          fontSize: '1rem',
-                          lineHeight: 1.7,
-                          color: 'var(--text-secondary)',
-                          margin: 0
-                        }}>
-                          Warm, cozy, and stylish apparel to keep you comfortable during the colder season. 
-                          Premium quality fabrics for ultimate comfort.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-4" style={{ borderTop: '1px solid var(--border-color)' }}>
-                  <p style={{ 
-                    fontSize: '1rem',
-                    lineHeight: 1.7,
-                    color: 'var(--text-secondary)',
-                    margin: 0,
-                    textAlign: 'center'
-                  }}>
-                    Each piece in our collection is chosen for its quality, style, and value. We offer a variety of sizes 
-                    (S, M, L, XL) and multiple color options to ensure you find the perfect fit and style that matches your preferences.
-                  </p>
-                </div>
-              </div>
-            </div>
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
+                    <Link href={f.href} className="about-page__card-link">
+                      {f.linkLabel} →
+                    </Link>
+                  </article>
+                </ShopReveal>
+              )
+            })}
           </div>
         </div>
+      </section>
 
-        {/* Our Commitment */}
-        <div className="row g-4 mb-5">
-          <div className="col-lg-4">
-            <div className="card shadow-lg border-0 h-100 text-center" style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
-              <div className="card-body p-4 p-md-5">
-                <div style={{ 
-                  width: '80px',
-                  height: '80px',
-                  borderRadius: 'var(--radius-full)',
-                  background: 'linear-gradient(135deg, var(--primary-color), var(--primary-dark))',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem'
-                }}>
-                  <span style={{ fontSize: '2rem' }}>💎</span>
-                </div>
-                <h4 className="fw-bold mb-3" style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>
-                  Quality First
-                </h4>
-                <p style={{ 
-                  fontSize: '1rem',
-                  lineHeight: 1.7,
-                  color: 'var(--text-secondary)',
-                  margin: 0
-                }}>
-                  We carefully select each item for its premium quality and durability, ensuring your satisfaction.
-                </p>
-              </div>
+      <ShopReveal>
+        <section className="about-page__cta">
+          <div className="about-page__cta-box">
+            <h2>Ready to find your next look?</h2>
+            <p>Start from the catalog, save favorites, try on where available, and check out when you are happy.</p>
+            <div className="about-page__cta-actions">
+              <Link href="/products" className="about-page__btn-primary">
+                Shop products
+              </Link>
+              <Link href="/terms" className="about-page__btn-ghost">
+                Terms &amp; conditions
+              </Link>
             </div>
           </div>
-          
-          <div className="col-lg-4">
-            <div className="card shadow-lg border-0 h-100 text-center" style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
-              <div className="card-body p-4 p-md-5">
-                <div style={{ 
-                  width: '80px',
-                  height: '80px',
-                  borderRadius: 'var(--radius-full)',
-                  background: 'linear-gradient(135deg, var(--primary-color), var(--primary-dark))',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem'
-                }}>
-                  <span style={{ fontSize: '2rem' }}>🚚</span>
-                </div>
-                <h4 className="fw-bold mb-3" style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>
-                  Nationwide Delivery
-                </h4>
-                <p style={{ 
-                  fontSize: '1rem',
-                  lineHeight: 1.7,
-                  color: 'var(--text-secondary)',
-                  margin: 0
-                }}>
-                  We serve customers across Pakistan with reliable and prompt delivery services.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div className="col-lg-4">
-            <div className="card shadow-lg border-0 h-100 text-center" style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
-              <div className="card-body p-4 p-md-5">
-                <div style={{ 
-                  width: '80px',
-                  height: '80px',
-                  borderRadius: 'var(--radius-full)',
-                  background: 'linear-gradient(135deg, var(--primary-color), var(--primary-dark))',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem'
-                }}>
-                  <span style={{ fontSize: '2rem' }}>💳</span>
-                </div>
-                <h4 className="fw-bold mb-3" style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>
-                  Cash on Delivery
-                </h4>
-                <p style={{ 
-                  fontSize: '1rem',
-                  lineHeight: 1.7,
-                  color: 'var(--text-secondary)',
-                  margin: 0
-                }}>
-                  Convenient COD payment options available for your peace of mind and ease of shopping.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Contact Section */}
-        <div className="card contact-section-card shadow-lg border-0" style={{ 
-          borderRadius: 'var(--radius-lg)', 
-          overflow: 'hidden', 
-          minHeight: '200px'
-        }}>
-          <div className="card-body p-4 p-md-5 text-center">
-            <h2 className="h3 fw-bold mb-3" style={{ 
-              fontSize: '1.75rem', 
-              color: '#ffffff',
-              fontWeight: 700
-            }}>
-              Get in Touch
-            </h2>
-            <p style={{ 
-              fontSize: '1.0625rem',
-              lineHeight: 1.8,
-              marginBottom: '2rem',
-              color: '#ffffff',
-              opacity: 0.95
-            }}>
-              If you have any questions, concerns, or feedback, please don't hesitate to reach out to us. 
-              We value your input and are always looking for ways to improve our service and product offerings.
-            </p>
-            <p style={{ 
-              fontSize: '1rem',
-              lineHeight: 1.7,
-              margin: 0,
-              color: '#ffffff',
-              opacity: 0.95
-            }}>
-              Thank you for choosing Elegance Boutique. We look forward to helping you express your unique style 
-              and feel confident in every outfit you wear.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </ShopReveal>
+    </div>
   )
 }

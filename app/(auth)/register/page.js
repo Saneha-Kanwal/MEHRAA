@@ -1,41 +1,56 @@
-import RegisterForm from '../../../components/auth/RegisterForm'
+import Image from 'next/image'
 import Link from 'next/link'
+import RegisterForm from '../../../components/auth/RegisterForm'
 
-// Force dynamic rendering - this page handles user registration
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: 'Register - Elegance Boutique',
-  description: 'Create an account to shop women\'s clothing',
+  title: 'Create Account - MEHRAA',
+  description: 'Create your MEHRAA account',
 }
 
 export default function RegisterPage() {
   return (
-    <div className="auth-page-wrapper">
-      <div className="auth-page-container">
-        <div className="auth-card">
-          <div className="auth-card-header">
-            <div className="auth-icon-wrapper">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="8.5" cy="7" r="4"></circle>
-                <line x1="20" y1="8" x2="20" y2="14"></line>
-                <line x1="23" y1="11" x2="17" y2="11"></line>
-              </svg>
-            </div>
-            <h1 className="auth-title">Create Account</h1>
-            <p className="auth-subtitle">Join us and start shopping today</p>
-          </div>
-          <div className="auth-card-body">
-            <RegisterForm />
-            <div className="auth-footer">
-              <span className="auth-footer-text">Already have an account?</span>
-              <Link href="/login" className="auth-footer-link">Login here</Link>
-            </div>
-          </div>
-        </div>
+    <div className="mehraa-auth-page" data-mehraa-auth>
+      <div className="mehraa-auth-bg" aria-hidden>
+        <Image
+          src="/images/auth-bg.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="mehraa-auth-bg__img"
+        />
       </div>
+
+      <main className="mehraa-auth-shell">
+        <section className="mehraa-auth-card" aria-labelledby="mehraa-auth-title">
+          <header className="mehraa-auth-card__header">
+            <div className="mehraa-auth-logo" aria-hidden>
+              <Image
+                src="/images/mehraa-logo-user.png"
+                alt=""
+                width={88}
+                height={88}
+                priority
+              />
+            </div>
+            <h1 className="mehraa-auth-wordmark">MEHRAA</h1>
+            <p id="mehraa-auth-title" className="mehraa-auth-kicker">Create Account</p>
+          </header>
+
+          <RegisterForm />
+
+          <div className="mehraa-auth-card__footer">
+            <p className="mehraa-auth-footer-line">
+              <span className="mehraa-auth-footer-text">Already have an account?</span>{' '}
+              <Link href="/login" className="mehraa-auth-footer-link mehraa-auth-footer-link--inline">
+                Login here
+              </Link>
+            </p>
+          </div>
+        </section>
+      </main>
     </div>
   )
 }
-

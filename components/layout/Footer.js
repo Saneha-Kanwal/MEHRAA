@@ -34,139 +34,45 @@ import Link from 'next/link'
  * @returns {JSX.Element} Footer JSX element
  */
 export default function Footer() {
-  // Footer Container - fade-in: CSS class for fade-in animation, background: Uses CSS variable for secondary color, animation: Fade-in animation on page load
   return (
-    <footer className="fade-in" style={{ background: 'var(--secondary-color)', color: 'white', marginTop: 'var(--spacing-xl)', animation: 'fadeIn 0.8s ease-out' }}>
-      {/* Container: Bootstrap container for responsive width */}
-      <div className="container" style={{ paddingTop: 'var(--spacing-xl)', paddingBottom: 'var(--spacing-md)' }}>
-        {/* Bootstrap Row: Grid layout for footer sections */}
-        <div className="row g-4">
-          {/* Column 1: Company Information and Social Media */}
-          {/* col-lg-4: 4 columns on large screens, col-md-6: 6 columns on medium screens */}
-          <div className="col-lg-4 col-md-6 mb-4">
-            {/* Company Name */}
-            <h5 style={{ color: 'white', marginBottom: '1rem', fontWeight: 600, fontSize: '1.25rem' }}>
-              Elegance Boutique
-            </h5>
-            {/* Company Description */}
-            <p style={{ color: 'rgba(255, 255, 255, 0.8)', lineHeight: 1.8, marginBottom: '1rem' }}>
-              Your trusted destination for women's fashion in Pakistan. We offer premium quality clothing with elegance and style.
+    <footer className="modern-footer">
+      <div className="modern-footer-glow"></div>
+      <div className="container modern-footer-container">
+        <div className="row g-3">
+          <div className="col-lg-4 col-md-6">
+            <h5 className="modern-footer-brand">MEHRAA </h5>
+            <p className="modern-footer-text">
+              Premium Pakistani fashion with AI-powered shopping and virtual try-on.
             </p>
-            {/* Social Media Links */}
-            {/* d-flex gap-3: Flexbox layout with gap between icons */}
-            <div className="d-flex gap-3">
-              {/* Facebook Link */}
-              <a href="#" style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '1.25rem', textDecoration: 'none', transition: 'color var(--transition-fast)' }} className="footer-social-link">
-                <i className="bi bi-facebook"></i>
-              </a>
-              {/* Instagram Link */}
-              <a href="#" style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '1.25rem', textDecoration: 'none', transition: 'color var(--transition-fast)' }} className="footer-social-link">
-                <i className="bi bi-instagram"></i>
-              </a>
-              {/* Twitter Link */}
-              <a href="#" style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '1.25rem', textDecoration: 'none', transition: 'color var(--transition-fast)' }} className="footer-social-link">
-                <i className="bi bi-twitter"></i>
-              </a>
-            </div>
           </div>
-          {/* Column 2: Quick Navigation Links */}
-          {/* col-lg-2: 2 columns on large screens, col-md-6: 6 columns on medium screens */}
-          <div className="col-lg-2 col-md-6 mb-4">
-            {/* Section Title */}
-            <h5 style={{ color: 'white', marginBottom: '1rem', fontWeight: 600, fontSize: '1rem' }}>
-              Quick Links
-            </h5>
-            {/* Navigation Links List */}
-            {/* list-unstyled: Removes default list styling */}
-            <ul className="list-unstyled" style={{ lineHeight: 2.5 }}>
-              {/* Products Link */}
-              <li>
-                <Link href="/products" style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none', transition: 'color var(--transition-fast)' }} className="footer-link">
-                  Products
-                </Link>
-              </li>
-              {/* About Us Link */}
-              <li>
-                <Link href="/about" style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none', transition: 'color var(--transition-fast)' }} className="footer-link">
-                  About Us
-                </Link>
-              </li>
-              {/* Terms & Conditions Link */}
-              <li>
-                <Link href="/terms" style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none', transition: 'color var(--transition-fast)' }} className="footer-link">
-                  Terms & Conditions
-                </Link>
-              </li>
+          <div className="col-lg-2 col-md-6">
+            <h6 className="modern-footer-title">Explore</h6>
+            <ul className="modern-footer-list">
+              <li><Link href="/products">Products</Link></li>
+              <li><Link href="/about">About</Link></li>
+              <li><Link href="/cart">Cart</Link></li>
             </ul>
           </div>
-          
-          {/* Column 3: Customer Service Links */}
-          {/* col-lg-3: 3 columns on large screens, col-md-6: 6 columns on medium screens */}
-          <div className="col-lg-3 col-md-6 mb-4">
-            {/* Section Title */}
-            <h5 style={{ color: 'white', marginBottom: '1rem', fontWeight: 600, fontSize: '1rem' }}>
-              Customer Service
-            </h5>
-            {/* Customer Service Links List */}
-            <ul className="list-unstyled" style={{ lineHeight: 2.5 }}>
-              {/* Order Tracking Link */}
-              <li>
-                <Link href="/profile/orders" style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none', transition: 'color var(--transition-fast)' }} className="footer-link">
-                  Order Tracking
-                </Link>
-              </li>
-              {/* Shopping Cart Link */}
-              <li>
-                <Link href="/cart" style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none', transition: 'color var(--transition-fast)' }} className="footer-link">
-                  Shopping Cart
-                </Link>
-              </li>
-              {/* Checkout Link */}
-              <li>
-                <Link href="/checkout" style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none', transition: 'color var(--transition-fast)' }} className="footer-link">
-                  Checkout
-                </Link>
-              </li>
+          <div className="col-lg-3 col-md-6">
+            <h6 className="modern-footer-title">Support</h6>
+            <ul className="modern-footer-list">
+              <li><Link href="/profile/orders">Order Tracking</Link></li>
+              <li><Link href="/checkout">Checkout</Link></li>
+              <li><Link href="/terms">Terms</Link></li>
             </ul>
           </div>
-          
-          {/* Column 4: Contact Information */}
-          {/* col-lg-3: 3 columns on large screens, col-md-6: 6 columns on medium screens */}
-          <div className="col-lg-3 col-md-6 mb-4">
-            {/* Section Title */}
-            <h5 style={{ color: 'white', marginBottom: '1rem', fontWeight: 600, fontSize: '1rem' }}>
-              Contact Info
-            </h5>
-            {/* Contact Information List */}
-            <ul className="list-unstyled" style={{ lineHeight: 2, color: 'rgba(255, 255, 255, 0.8)' }}>
-              {/* Location */}
-              <li style={{ marginBottom: '0.75rem' }}>
-                <strong>Location:</strong> Pakistan
-              </li>
-              {/* Currency */}
-              <li style={{ marginBottom: '0.75rem' }}>
-                <strong>Currency:</strong> PKR (Pakistani Rupee)
-              </li>
-              {/* Shipping Information */}
-              <li style={{ marginBottom: '0.75rem' }}>
-                <strong>Shipping:</strong> Nationwide
-              </li>
+          <div className="col-lg-3 col-md-6">
+            <h6 className="modern-footer-title">Info</h6>
+            <ul className="modern-footer-list">
+              <li>Pakistan</li>
+              <li>PKR Currency</li>
+              <li>Nationwide Shipping</li>
             </ul>
           </div>
         </div>
-        
-        {/* Horizontal Divider */}
-        {/* Separates main footer content from copyright */}
-        <hr style={{ borderColor: 'rgba(255, 255, 255, 0.2)', margin: '2rem 0 1rem' }} />
-        
-        {/* Copyright Section */}
-        {/* text-center: Centers the copyright text */}
-        <div className="text-center" style={{ color: 'rgba(255, 255, 255, 0.7)', paddingTop: '1rem' }}>
-          <p className="mb-0">
-            {/* Copyright Symbol and Dynamic Year */}
-            {/* new Date().getFullYear() gets the current year (e.g., 2024) */}
-            &copy; {new Date().getFullYear()} Elegance Boutique. All rights reserved.
-          </p>
+
+        <div className="modern-footer-bottom">
+          <p>&copy; {new Date().getFullYear()} MEHRAA . All rights reserved.</p>
         </div>
       </div>
     </footer>

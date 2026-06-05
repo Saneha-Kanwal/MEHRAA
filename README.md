@@ -41,6 +41,7 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
 
 - 🤖 **AI Shopping Assistant** - Natural language product search and size recommendations
 - 🛍️ **Complete E-Commerce** - Product catalog, cart, checkout, and order management
+- 👗 **Virtual Try-On (Photo Upload)** - Upload your picture and preview outfit application
 - 👨‍💼 **Admin Dashboard** - Full CRUD operations for products, categories, and orders
 - 🔐 **Secure Authentication** - JWT-based auth with separate user and admin systems
 - 📱 **Responsive Design** - Mobile-first, works on all devices
@@ -63,6 +64,8 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
 | **Order Management** | View order history and track order status |
 | **Profile Management** | Update personal information and delivery address |
 | **AI Assistant** | Natural language product search and size recommendations |
+| **Virtual Try-On** | Upload a photo (JPG/PNG) and generate AI-based outfit try-on result |
+| **Favorites** | Save products with heart button and view on Favorites page |
 | **Delivery Confirmation** | Confirm order delivery after receiving items |
 
 ### 👨‍💼 Admin Features
@@ -140,6 +143,7 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
 | Service | Purpose |
 |---------|---------|
 | **Unsplash API** | Product image generation |
+| **Gemini API (optional)** | AI image generation path for virtual try-on |
 | **Next.js Image** | Image optimization and lazy loading |
 | **Local Uploads** | Admin-uploaded product images |
 
@@ -160,11 +164,11 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                         CLIENT LAYER                            │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐         │
-│  │   Browser    │  │   Mobile     │  │   Tablet     │         │
-│  │   (Desktop)  │  │   (iOS/And)  │  │   (iPad)     │         │
-│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘         │
-│         │                  │                  │                  │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐           │
+│  │   Browser    │  │   Mobile     │  │   Tablet     │           │
+│  │   (Desktop)  │  │   (iOS/And)  │  │   (iPad)     │           │
+│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘           │
+│         │                  │                  │                 │
 └─────────┼──────────────────┼──────────────────┼─────────────────┘
           │                  │                  │
           └──────────────────┼──────────────────┘
@@ -176,7 +180,7 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
                              │
           ┌──────────────────┼──────────────────┐
           │                  │                  │
-    ┌─────▼─────┐    ┌───────▼──────┐   ┌──────▼──────┐
+    ┌─────▼─────┐    ┌───────▼──────┐    ┌──────▼──────┐
     │  Pages    │    │  Components   │   │  Middleware │
     │  (Routes) │    │  (React UI)   │   │  (Auth)     │
     └───────────┘    └───────────────┘   └─────────────┘
@@ -190,10 +194,10 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
                              │
           ┌──────────────────┼──────────────────┐
           │                  │                  │
-    ┌─────▼─────┐    ┌───────▼──────┐   ┌──────▼──────┐
-    │   Auth    │    │   Products   │   │    Agent    │
-    │   APIs    │    │     APIs     │   │    APIs     │
-    └───────────┘    └──────────────┘   └─────────────┘
+    ┌─────▼─────┐    ┌───────▼──────┐   ┌──────▼──────┐   ┌──────────────┐
+    │   Auth    │    │   Products   │   │    Agent    │   │   Try-On     │
+    │   APIs    │    │     APIs     │   │    APIs     │   │    APIs      │
+    └───────────┘    └──────────────┘   └─────────────┘   └──────────────┘
           │                  │                  │
           └──────────────────┼──────────────────┘
                              │
@@ -205,8 +209,8 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
           ┌──────────────────┼──────────────────┐
           │                  │                  │
     ┌─────▼─────┐    ┌───────▼──────┐   ┌──────▼──────┐
-    │   Auth    │    │   Product    │   │    NLP     │
-    │  Utils    │    │   Search     │   │   Parser   │
+    │   Auth    │    │   Product    │   │    NLP      │
+    │  Utils    │    │   Search     │   │   Parser    │
     └───────────┘    └──────────────┘   └─────────────┘
           │                  │                  │
           └──────────────────┼──────────────────┘
@@ -226,45 +230,45 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                      APPLICATION LAYER                     │
+│                      APPLICATION LAYER                      │
 ├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │              PAGES (app/)                            │  │
-│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐          │  │
-│  │  │  Shop    │  │   Auth   │  │  Admin   │          │  │
-│  │  │  Pages   │  │  Pages   │  │  Pages   │          │  │
-│  │  └────┬─────┘  └────┬─────┘  └────┬─────┘          │  │
-│  └───────┼─────────────┼─────────────┼──────────────────┘  │
+│                                                             │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │              PAGES (app/)                            │   │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐            │   │
+│  │  │  Shop    │  │   Auth   │  │  Admin   │            │   │
+│  │  │  Pages   │  │  Pages   │  │  Pages   │            │   │
+│  │  └────┬─────┘  └────┬─────┘  └────┬─────┘            │   │
+│  └───────┼─────────────┼─────────────┼──────────────────┘   │
 │          │             │             │                      │
-│  ┌───────▼─────────────▼─────────────▼──────┐             │
-│  │         COMPONENTS (components/)          │             │
-│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐            │  │
-│  │  │ Products │  │   Cart   │  │  Agent   │            │  │
-│  │  │  Admin   │  │ Checkout │  │  Profile │            │  │
-│  │  └────┬─────┘  └────┬─────┘  └────┬─────┘            │  │
-│  └───────┼─────────────┼─────────────┼───────────────────┘  │
-│          │             │             │                       │
-│  ┌───────▼─────────────▼─────────────▼──────┐              │
-│  │         API ROUTES (app/api/)            │              │
+│  ┌───────▼─────────────▼─────────────▼──────────────────┐   │
+│  │         COMPONENTS (components/)                     │   │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐            │   │
+│  │  │ Products │  │   Cart   │  │  Agent   │  │ Try-On  │   │
+│  │  │  Admin   │  │ Checkout │  │  Profile │  │  Layout │   │
+│  │  └────┬─────┘  └────┬─────┘  └────┬─────┘            │   │ 
+│  └───────┼─────────────┼─────────────┼──────────────────┘   │
+│          │             │             │                      │
+│  ┌───────▼─────────────▼─────────────▼───────────────────┐  │
+│  │         API ROUTES (app/api/)                         │  │
 │  │  ┌──────────┐  ┌──────────┐  ┌──────────┐             │  │
-│  │  │  Auth    │  │ Products │  │  Orders  │             │  │
-│  │  │  Cart    │  │  Admin   │  │  Agent   │             │  │
+│  │  │  Auth    │  │ Products │  │  Orders  │  │ Try-On  │  │
+│  │  │  Cart    │  │  Admin   │  │  Agent   │  │ Profile │  │
 │  │  └────┬─────┘  └────┬─────┘  └────┬─────┘             │  │
-│  └───────┼─────────────┼─────────────┼────────────────────┘  │
-│          │             │             │                        │
-│  ┌───────▼─────────────▼─────────────▼──────┐               │
-│  │      BUSINESS LOGIC (lib/)                │               │
-│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐              │  │
-│  │  │   Auth   │  │  Utils   │  │  Agent   │              │  │
-│  │  │    DB    │  │  Images  │  │   NLP    │              │  │
-│  │  └────┬─────┘  └────┬─────┘  └────┬─────┘              │  │
-│  └───────┼─────────────┼─────────────┼─────────────────────┘  │
-│          │             │             │                         │
-│  ┌───────▼─────────────▼─────────────▼──────┐                │
-│  │         DATABASE (Prisma + PostgreSQL)    │                │
-│  └───────────────────────────────────────────┘                │
-└────────────────────────────────────────────────────────────────┘
+│  └───────┼─────────────┼─────────────┼───────────────────┘  │
+│          │             │             │                      │
+│  ┌───────▼─────────────▼─────────────▼────────────────────┐ │
+│  │      BUSINESS LOGIC (lib/)                             │ │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐              │ │
+│  │  │   Auth   │  │  Utils   │  │  Agent   │              │ │
+│  │  │    DB    │  │  Images  │  │   NLP    │              │ │
+│  │  └────┬─────┘  └────┬─────┘  └────┬─────┘              │ │
+│  └───────┼─────────────┼─────────────┼────────────────────┘ │
+│          │             │             │                      │
+│  ┌───────▼─────────────▼─────────────▼───────────────────┐  │
+│  │         DATABASE (Prisma + PostgreSQL)                │  │
+│  └───────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ### **AI Agent Architecture**
@@ -332,7 +336,7 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
 ### **Entity Relationship Diagram**
 
 ```
-┌─────────────┐         ┌──────────────┐         ┌─────────────┐
+┌─────────────┐         ┌─────────────┐         ┌─────────────┐
 │    User     │         │    Admin    │         │  Category   │
 ├─────────────┤         ├─────────────┤         ├─────────────┤
 │ id (PK)     │         │ id (PK)     │         │ id (PK)     │
@@ -343,10 +347,9 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
 │ address     │         └─────────────┘         └──────┬──────┘
 │ createdAt   │                                      │
 │ updatedAt   │                                      │
-└──────┬──────┘                                      │
-       │                                              │
-       │ 1                                            │ 1
-       │                                              │
+└──────┬──────┘                                      │      
+       │ 1                                           │ 1
+       │                                             │
        │ ┌──────────────┐                            │
        │ │    Cart      │                            │
        │ ├──────────────┤                            │
@@ -355,10 +358,10 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
        │ │ createdAt    │                            │
        │ │ updatedAt    │                            │
        │ └──────┬───────┘                            │
-       │        │                                     │
+       │        │                                    │
        │        │ *                                  │
-       │        │                                     │
-       │        ▼                                     │
+       │        │                                    │
+       │        ▼                                    │
        │ ┌──────────────┐                            │
        │ │  CartItem    │                            │
        │ ├──────────────┤                            │
@@ -368,12 +371,10 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
        │ │ variationId  │                            │
        │ │ quantity     │                            │
        │ └──────┬───────┘                            │
-       │        │                                     │
-       │        │                                     │
-       │        │                                     │
-       │        │ *                                   │
-       │        │                                     │
-       │        ▼                                     │
+       │        │                                    │
+       │        │ *                                  │
+       │        │                                    │
+       │        ▼                                    │
        │ ┌──────────────┐                            │
        │ │   Product    │◄───────────────────────────┘
        │ ├──────────────┤                            │
@@ -386,11 +387,10 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
        │ │ createdAt    │                            │
        │ │ updatedAt    │                            │
        │ └──────┬───────┘                            │
-       │        │                                     │
-       │        │ *                                   │
-       │        │                                     │
-       │        │                                     │
-       │        ▼                                     │
+       │        │                                    │
+       │        │ *                                  │
+       │        │                                    │
+       │        ▼                                    │
        │ ┌──────────────┐                            │
        │ │ProductImage  │                            │
        │ ├──────────────┤                            │
@@ -399,10 +399,9 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
        │ │ url          │                            │
        │ │ displayOrder │                            │
        │ └──────────────┘                            │
-       │                                              │
-       │        │ *                                   │
-       │        │                                     │
-       │        ▼                                     │
+       │        │ *                                  │
+       │        │                                    │
+       │        ▼                                    │
        │ ┌──────────────┐                            │
        │ │ProductVariation│                          │
        │ ├──────────────┤                            │
@@ -412,10 +411,9 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
        │ │ color        │                            │
        │ │ stockQuantity│                            │
        │ └──────┬───────┘                            │
-       │        │                                     │
-       │        │ *                                   │
-       │        │                                     │
-       │        ▼                                     │
+       │        │ *                                  │
+       │        │                                    │
+       │        ▼                                    │
        │ ┌──────────────┐                            │
        │ │  OrderItem   │                            │
        │ ├──────────────┤                            │
@@ -424,12 +422,11 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
        │ │ productId    │                            │
        │ │ variationId  │                            │
        │ │ quantity     │                            │
-       │ │ priceAtPurchase│                         │
+       │ │ priceAtPurchase│                          │
        │ └──────┬───────┘                            │
-       │        │                                     │
-       │        │ *                                   │
-       │        │                                     │
-       │        ▼                                     │
+       │        │ *                                  │
+       │        │                                    │
+       │        ▼                                    │
        │ ┌──────────────┐                            │
        │ │    Order     │                            │
        │ ├──────────────┤                            │
@@ -438,26 +435,24 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
        │ │ userId (FK)  │                            │
        │ │ status       │                            │
        │ │ totalAmount  │                            │
-       │ │ shippingCharges│                         │
+       │ │ shippingCharges│                          │
        │ │ deliveryName │                            │
        │ │ deliveryPhone│                            │
-       │ │ deliveryAddress│                         │
+       │ │ deliveryAddress│                          │
        │ └──────────────┘                            │
-       │                                              │
-       │        │ *                                   │
-       │        │                                     │
-       │        ▼                                     │
+       │        │ *                                  │
+       │        │                                    │
+       │        ▼                                    │
        │ ┌──────────────┐                            │
        │ │ AgentSession │                            │
        │ ├──────────────┤                            │
        │ │ id (PK)      │                            │
        │ │ userId (FK)  │                            │
-       │ │ slots_collected│                         │
+       │ │ slots_collected│                          │
        │ │ conversation_context│                     │
        │ │ last_intent  │                            │
        │ │ expiresAt    │                            │
        │ └──────────────┘                            │
-       │                                              │
        │ ┌──────────────┐                            │
        │ │  SizeChart   │                            │
        │ ├──────────────┤                            │
@@ -468,16 +463,15 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
        │ │ measurement_ranges│                       │
        │ │ confidence_rules│                         │
        │ └──────────────┘                            │
-       │                                              │
        │ ┌──────────────┐                            │
        │ │ShippingCharge│                            │
        │ ├──────────────┤                            │
        │ │ id (PK)      │                            │
-       │ │ amount      │                            │
-       │ │ isActive    │                            │
+       │ │ amount      │                             │
+       │ │ isActive    │                             │
        │ └──────────────┘                            │
-       │                                              │
-└─────────────────────────────────────────────────────┘
+       │                                             │
+       └─────────────────────────────────────────────┘
 ```
 
 ### **Database Models**
@@ -517,36 +511,42 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
        │                     │
        │                     │
        ▼                     ▼
-┌─────────────┐      ┌─────────────┐
-│  Add to     │      │  Select     │
-│  Cart       │      │  Size/Color │
-└──────┬──────┘      └──────┬──────┘
-       │                     │
-       │                     │
-       └──────────┬──────────┘
-                  │
-                  ▼
-         ┌─────────────┐
-         │   Cart      │
-         │   Page      │
-         └──────┬──────┘
-                │
-                ▼
-         ┌─────────────┐
-         │  Checkout   │
-         └──────┬──────┘
-                │
-                ▼
-         ┌─────────────┐
-         │  Order      │
-         │  Confirmed  │
-         └──────┬──────┘
-                │
-                ▼
-         ┌─────────────┐
-         │  Order      │
-         │  History    │
-         └─────────────┘
+┌─────────────┐      ┌─────────────┐      ┌─────────────┐
+│  Add to     │      │  Select     │      │  Virtual    │
+│  Cart       │      │  Size/Color │      │  Try-On     │
+└──────┬──────┘      └──────┬──────┘      └──────┬──────┘
+       │                     │                     │
+       │                     │                     ▼
+       │                     │              ┌─────────────┐
+       │                     │              │ Upload Photo│
+       │                     │              │ + Apply     │
+       │                     │              │ Dress (AI)  │
+       │                     │              └──────┬──────┘
+       │                     │                     │
+       └──────────┬──────────┴──────────┬──────────┘
+                  │                     │
+                  ▼                     ▼
+         ┌─────────────┐        ┌─────────────┐
+         │   Cart      │        │  Save to    │
+         │   Page      │        │ Favorites   │
+         └──────┬──────┘        └──────┬──────┘
+                │                      │
+                ▼                      │
+         ┌─────────────┐               │
+         │  Checkout   │               │
+         └──────┬──────┘               │
+                │                      │
+                ▼                      │
+         ┌─────────────┐               │
+         │  Order      │               │
+         │  Confirmed  │               │
+         └──────┬──────┘               │
+                │                      │
+                ▼                      ▼
+         ┌─────────────┐        ┌─────────────┐
+         │  Order      │        │ Favorites   │
+         │  History    │        │   Page      │
+         └─────────────┘        └─────────────┘
 ```
 
 ### **Authentication Flow**
@@ -636,6 +636,54 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
 │  Display    │
 │  Products   │
 └─────────────┘
+```
+
+### **Virtual Try-On Flow (Uploaded Picture)**
+
+```
+┌─────────────┐
+│ User clicks │
+│ Try-On icon │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│ TryOnModal  │
+│ opens       │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│ Upload JPG/ │
+│ PNG selfie  │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│ POST /api/  │
+│ try-on/     │
+│ process     │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│ AI Provider │
+│ (Gemini/    │
+│ Fashn)      │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│ Render      │
+│ result image│
+└──────┬──────┘
+       │
+       ├───────────────┐
+       ▼               ▼
+┌─────────────┐  ┌─────────────┐
+│ Download    │  │ Save Gallery│
+│ Result      │  │ (if auth)   │
+└─────────────┘  └─────────────┘
 ```
 
 ### **Admin Product Management Flow**
@@ -770,6 +818,7 @@ clothingwebsite/
 │   │   ├── checkout/            # Checkout process
 │   │   ├── profile/             # User profile & orders
 │   │   ├── agent/               # AI agent page
+│   │   ├── favorites/           # Favorite products page
 │   │   ├── about/               # About page
 │   │   └── terms/               # Terms page
 │   ├── admin/                   # Admin dashboard
@@ -786,6 +835,7 @@ clothingwebsite/
 │   │   ├── orders/              # Order APIs
 │   │   ├── admin/               # Admin APIs
 │   │   ├── agent/               # AI agent APIs
+│   │   ├── try-on/              # Virtual try-on APIs
 │   │   └── profile/             # Profile APIs
 │   ├── layout.js                # Root layout
 │   ├── globals.css              # Global styles
@@ -822,7 +872,15 @@ clothingwebsite/
 │   │   ├── ProductCard.js
 │   │   ├── ProductDetails.js
 │   │   ├── ProductFilters.js
+│   │   ├── FavoriteButton.js
 │   │   └── ProductImageGallery.js
+│   ├── try-on/                  # Virtual try-on components
+│   │   ├── TryOnButton.js
+│   │   ├── TryOnModal.js
+│   │   ├── TryOnLoading.js
+│   │   ├── BeforeAfterComparison.js
+│   │   ├── WebcamCapture.js
+│   │   └── tryOnEngine.js
 │   ├── profile/                 # Profile components
 │   │   ├── ProfilePageClient.js
 │   │   ├── OrderHistoryClient.js
@@ -844,6 +902,7 @@ clothingwebsite/
 │   ├── auth.js                  # Authentication utilities
 │   ├── auth-edge.js             # Edge-compatible auth
 │   ├── db.js                    # Prisma client
+│   ├── try-on/                  # Try-on helper logic
 │   ├── utils.js                 # General utilities
 │   ├── validation.js            # Zod schemas
 │   └── utils/
@@ -1063,6 +1122,35 @@ Process agent query.
 }
 ```
 
+### **Virtual Try-On APIs**
+
+#### `POST /api/try-on/process`
+Process virtual try-on generation using uploaded selfie + selected product image.
+
+**Request Body:**
+```json
+{
+  "selfieImage": "data:image/png;base64,...",
+  "productImageUrl": "https://.../image.jpg",
+  "productId": "uuid",
+  "productTitle": "Delicate 2-Piece Outfit"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "resultImage": "data:image/png;base64,..."
+}
+```
+
+#### `GET /api/try-on/proxy-image?src=<encoded-url>`
+Proxy image loader for external product image sources.
+
+#### `POST /api/try-on/save-gallery`
+Save try-on result for authenticated users (with graceful fallback if gallery table is not configured).
+
 ---
 
 ## 🔒 Security
@@ -1088,6 +1176,7 @@ Process agent query.
 - ✅ CORS configuration
 - ✅ Rate limiting (recommended for production)
 - ✅ HTTPS enforcement (production)
+- ✅ Virtual Try-On provider keys only on server-side env variables
 
 ---
 
@@ -1105,6 +1194,7 @@ Process agent query.
    - Server Components where appropriate
    - Code splitting and lazy loading
    - CSS animations (GPU-accelerated)
+   - Asynchronous virtual try-on processing with loading/progress states
 
 3. **Caching**
    - Static page generation
@@ -1129,6 +1219,7 @@ Process agent query.
 - [ ] Configure `NEXT_PUBLIC_BASE_URL`
 - [ ] Enable HTTPS
 - [ ] Set up image CDN (optional)
+- [ ] Configure virtual try-on provider keys (Gemini/Fashn)
 - [ ] Configure error monitoring
 - [ ] Set up backup strategy
 
@@ -1149,6 +1240,10 @@ JWT_ADMIN_SECRET="strong-random-admin-secret-key"
 NEXT_PUBLIC_BASE_URL="https://yourdomain.com"
 ADMIN_EMAIL="admin@yourdomain.com"
 ADMIN_PASSWORD="strong-admin-password"
+GEMINI_API_KEY="your-gemini-key"
+GEMINI_MODEL="gemini-2.5-flash-image"
+# Optional alternate provider
+FASHN_IT_API_KEY="your-fashn-key"
 NODE_ENV="production"
 ```
 
