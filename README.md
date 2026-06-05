@@ -1,4 +1,4 @@
-# 👗 Elegance Boutique - Women's Clothing E-Commerce Platform
+# 👗 MEHRAA - Women's Clothing E-Commerce Platform
 
 <div align="center">
 
@@ -35,7 +35,7 @@
 
 ## 🎯 Overview
 
-Elegance Boutique is a full-stack e-commerce platform specifically designed for women's clothing in Pakistan. The platform features an AI-powered shopping assistant, comprehensive product management, secure authentication, and a seamless shopping experience with support for multiple languages (English/Urdu).
+MEHRAA is a full-stack e-commerce platform specifically designed for women's clothing in Pakistan. The platform features an AI-powered shopping assistant, comprehensive product management, secure authentication, and a seamless shopping experience with support for multiple languages (English/Urdu).
 
 ### Key Highlights
 
@@ -49,6 +49,34 @@ Elegance Boutique is a full-stack e-commerce platform specifically designed for 
 - 🌐 **Bilingual Support** - English and Urdu language support
 
 ---
+
+## 🎯 UI 
+
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/f79216d7-2cd2-47c3-8384-4fc5429b140d" />
+
+<img width="1366" height="643" alt="image" src="https://github.com/user-attachments/assets/abbbf4a6-f893-4779-a5ed-0d9c06bb239d" />
+<img width="1366" height="643" alt="image" src="https://github.com/user-attachments/assets/7440e56c-5ec2-4a70-9d9e-440d5f48398c" />
+<img width="1366" height="643" alt="image" src="https://github.com/user-attachments/assets/ff544a5b-e68d-4faa-99e6-714f62140641" />
+<img width="1366" height="643" alt="image" src="https://github.com/user-attachments/assets/fb97aaf4-70d1-4a56-90ed-478c121d3bc7" />
+<img width="1366" height="643" alt="image" src="https://github.com/user-attachments/assets/98f78712-3402-4d15-929d-3b08f532322d" />
+<img width="1366" height="643" alt="image" src="https://github.com/user-attachments/assets/3885b1ac-d6d9-4cfc-a662-935722dbd69c" />
+<img width="1363" height="646" alt="image" src="https://github.com/user-attachments/assets/3712e2af-5033-4707-9b04-daf49075d2f2" />
+<img width="1363" height="646" alt="image" src="https://github.com/user-attachments/assets/fe703b74-ed3f-4ed5-8204-fe234cf1f7db" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/1bc4ed35-0a63-4808-8e3e-3446248cfefc" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/a51913be-4c44-4282-81c1-9df34b15c04f" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/410101ce-aaa4-48df-b232-64191732907c" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/e2239d9f-abc3-4806-90ca-0559d3a2d086" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/bcda6569-146a-4f0c-b791-5f6b23ace2bc" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/7d9625df-80c4-4687-baf5-2f9b2edcfc69" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/133d303a-60da-4afc-8b8a-ce2ea2c81ff9" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/0fb81087-a87a-4df9-ab20-e44b3017ddd7" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/72337f22-b4ee-4d1c-b30f-03cd69f27148" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/80b3a304-68f7-4f8e-885d-194c2dd00302" />
+<img width="1365" height="650" alt="image" src="https://github.com/user-attachments/assets/9434dc0d-55e5-46f0-bffb-0b85ac343c82" />
+
+
+
+
 
 ## ✨ Features
 
